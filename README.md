@@ -78,7 +78,7 @@ Standard keys as in `policy/demo_policy/deploy.yml`. Policy keys:
 | --- | --- | --- |
 | `executor` | `api` | `api`: the LLM executor (`robo/agent.py`); `test`: scripted robo calls (`robo/testdrive.py`) |
 | `executor_api` | `openai` | Protocol of the model API: `openai` (chat completions, `<base>/chat/completions`) or `anthropic` (Messages API, `<base>/v1/messages`) |
-| `executor_model` | `openai/gpt-6.2-astra` | Model name at the endpoint |
+| `executor_model` | `openai/gpt-6.2-astra:openai` | Model name at the endpoint |
 | `executor_base_url` | `https://zenmux.ai/api/v1` | Base of `<base>/chat/completions` |
 | `key_file` | `null` | File holding the API key |
 | `executor_proxy` | `null` | HTTP(S) proxy for the model API only |

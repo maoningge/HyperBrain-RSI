@@ -21,7 +21,7 @@ executor: api
 # The model API's protocol: openai (a chat endpoint, <base>/chat/completions) or anthropic (the Messages API,
 # <base>/v1/messages). HPP_API overrides it, HPP_MODEL the model, HPP_EFFORT the effort.
 executor_api: openai
-executor_model: openai/gpt-6.2-astra
+executor_model: openai/gpt-6.2-astra:openai
 # Base of <base>/chat/completions: https://zenmux.ai/api/v1 (evaluated; with executor_api anthropic the base of
 # <base>/v1/messages, https://zenmux.ai/api/anthropic there). HPP_API_BASE_URL overrides it.
 executor_base_url: https://zenmux.ai/api/v1
