@@ -1,0 +1,78 @@
+{
+ "episode": 3080,
+ "bowls": [
+  {"id": "B1", "look": "glossy green bowl, concentric ring pattern, dark rim", "side": "left"},
+  {"id": "B2", "look": "glossy green bowl, concentric ring pattern, dark rim", "side": "left"},
+  {"id": "B3", "look": "glossy green bowl, concentric ring pattern, dark rim", "side": "right"}
+ ],
+ "bowls_differ_in_size_or_shape": "no",
+ "attempts": [
+  {
+   "attempt": 1,
+   "arm": "R",
+   "bowl": "B3",
+   "bowl_side_at_grasp": "right",
+   "grip": "rim, one finger inside and one outside",
+   "gripper_pointing": "tilted",
+   "purpose": "other",
+   "released_into": "table",
+   "release_contact": "resting on or in the target when fingers opened",
+   "after_release_nested": "n/a",
+   "after_release_upright": "yes",
+   "evidence": ["00_start.jpg", "01_close_attempt1_R.jpg", "02_carry_attempt1_R.jpg", "03_release_attempt1_R.jpg", "04_after_attempt1_R.jpg"],
+   "note": "Brief close-and-release (about 0.6 s) on B3's right rim with no visible lift; B3 only shifted slightly left on the table before being regrasped in attempt 2."
+  },
+  {
+   "attempt": 2,
+   "arm": "R",
+   "bowl": "B3",
+   "bowl_side_at_grasp": "right",
+   "grip": "rim, one finger inside and one outside",
+   "gripper_pointing": "tilted",
+   "purpose": "move on table",
+   "released_into": "table",
+   "release_contact": "resting on or in the target when fingers opened",
+   "after_release_nested": "n/a",
+   "after_release_upright": "yes",
+   "evidence": ["05_close_attempt2_R.jpg", "06_carry_attempt2_R.jpg", "07_release_attempt2_R.jpg", "08_after_attempt2_R.jpg"],
+   "note": "B3 was moved left toward the center line (still slightly right of it) and left upright on the table; it became the stack base."
+  },
+  {
+   "attempt": 3,
+   "arm": "L",
+   "bowl": "B1",
+   "bowl_side_at_grasp": "left",
+   "grip": "rim, one finger inside and one outside",
+   "gripper_pointing": "tilted",
+   "purpose": "place onto another bowl",
+   "released_into": "B3",
+   "release_contact": "resting on or in the target when fingers opened",
+   "after_release_nested": "yes",
+   "after_release_upright": "yes",
+   "evidence": ["09_close_attempt3_L.jpg", "10_carry_attempt3_L.jpg", "11_release_attempt3_L.jpg", "12_after_attempt3_L.jpg"],
+   "note": "B1 was carried tilted and lowered into B3; at release the left wrist view shows two nested rims."
+  },
+  {
+   "attempt": 4,
+   "arm": "L",
+   "bowl": "B2",
+   "bowl_side_at_grasp": "left",
+   "grip": "rim, one finger inside and one outside",
+   "gripper_pointing": "tilted",
+   "purpose": "place onto another bowl",
+   "released_into": "B1",
+   "release_contact": "resting on or in the target when fingers opened",
+   "after_release_nested": "yes",
+   "after_release_upright": "yes",
+   "evidence": ["13_close_attempt4_L.jpg", "14_carry_attempt4_L.jpg", "15_release_attempt4_L.jpg", "16_after_attempt4_L.jpg"],
+   "note": "B2 was placed into B1, which was already nested in B3; the left wrist view at release shows three stacked rims."
+  }
+ ],
+ "base_bowl": "B3",
+ "base_bowl_moved_before_stacking": "yes",
+ "base_bowl_position_at_start": "rightmost",
+ "end_three_stacked_all_upright": "yes",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "B1 (far) and B2 (near) are almost at the same left-right position at start (B1 is slightly further left); the right arm first slid the base bowl B3 toward the center line on the table before the left arm placed both other bowls."
+}

@@ -1,0 +1,60 @@
+{
+ "episode": 2307,
+ "cup_side_at_start": "left",
+ "vase_side_at_start": "right",
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "object": "cup",
+   "cup_state_at_close": "upright on the table",
+   "grip": "cup rim",
+   "actions": ["pick up the cup", "hand the cup to the other arm"],
+   "cup_position_when_pouring": "n/a",
+   "pour_tilt_direction": "n/a",
+   "handover_where": "left of the vase and slightly farther from the robot, near the table's left-right center, lifted well above the table (exact height unclear)",
+   "release_where": "cup in the other gripper",
+   "cup_put_down_where": "n/a",
+   "evidence": ["00_start.jpg", "01_close_hold1_L.jpg", "02_during_hold1_L.jpg", "03_during_hold1_L.jpg", "04_during_hold1_L.jpg", "05_during_hold1_L.jpg", "08_close_hold3_R.jpg", "09_during_hold1_L.jpg", "10_release_hold1_L.jpg"],
+   "note": "The left arm lifted the cup by the rim and turned it onto its side, mouth toward the left gripper and balls still inside, then offered the bottom end to the right arm."
+  },
+  {
+   "hold": 2,
+   "arm": "R",
+   "object": "cup",
+   "cup_state_at_close": "in the other gripper",
+   "grip": "cup bottom",
+   "actions": ["other"],
+   "cup_position_when_pouring": "n/a",
+   "pour_tilt_direction": "n/a",
+   "handover_where": "n/a (brief regrasp at the handover spot; the handover completes in hold 3)",
+   "release_where": "cup in the other gripper",
+   "cup_put_down_where": "n/a",
+   "evidence": ["05_during_hold1_L.jpg", "06_close_hold2_R.jpg", "07_release_hold2_R.jpg", "08_close_hold3_R.jpg"],
+   "note": "The right gripper closed on the cup's bottom end for 0.6 s while the left gripper still held it, reopened, and re-closed immediately as hold 3."
+  },
+  {
+   "hold": 3,
+   "arm": "R",
+   "object": "cup",
+   "cup_state_at_close": "in the other gripper",
+   "grip": "cup bottom",
+   "actions": ["take the cup from the other arm", "pour", "put the cup down"],
+   "cup_position_when_pouring": "to the vase's right",
+   "pour_tilt_direction": "toward robot left",
+   "handover_where": "left of the vase and slightly farther from the robot, near the table's left-right center, lifted well above the table (exact height unclear)",
+   "release_where": "cup on the table upright",
+   "cup_put_down_where": "to the vase's left, about 1.5 vase widths away, roughly level with the vase in depth",
+   "evidence": ["08_close_hold3_R.jpg", "10_release_hold1_L.jpg", "11_during_hold3_R.jpg", "12_during_hold3_R.jpg", "13_during_hold3_R.jpg", "14_during_hold3_R.jpg", "15_during_hold3_R.jpg", "16_during_hold3_R.jpg", "17_during_hold3_R.jpg", "18_during_hold3_R.jpg", "19_during_hold3_R.jpg", "20_during_hold3_R.jpg", "21_release_hold3_R.jpg", "22_settle.jpg", "23_after_hold3_R.jpg"],
+   "note": "After pouring from the vase's right with the mouth tilted left over the vase opening, the right arm carried the cup past the vase's near side and set it down upright to the vase's left."
+  }
+ ],
+ "handover": "yes",
+ "first_frame_cup_seen_empty": "21_release_hold3_R.jpg",
+ "balls_left_in_cup_at_end": "none",
+ "balls_seen_outside_vase_at_end": "none seen",
+ "cup_upright_at_end": "yes",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "The left arm tipped the cup onto its side for the handover without spilling the balls, and the right arm made a brief 0.6 s grasp (hold 2) before its final grasp (hold 3). The cup was poured from the vase's right but put down on the vase's left."
+}

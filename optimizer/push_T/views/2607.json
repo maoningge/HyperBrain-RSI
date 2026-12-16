@@ -1,0 +1,29 @@
+{
+ "episode": 2607,
+ "pad_visible_at_start": "yes",
+ "T_vs_pad_at_start": "T is far left of the pad (about a third of the image width) and slightly farther from the robot; stem points right while the pad's stem points right-and-away, so roughly a 15-25 degree counterclockwise turn is needed",
+ "rotation_needed_at_start": "small (under about 30 degrees)",
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "gripper_shape": "closed fist",
+   "contact_on_T": "side of the crossbar",
+   "push_directions": ["to robot's right", "toward robot"],
+   "turned_T": "counterclockwise seen from above",
+   "position_vs_pad_after": "closer",
+   "angle_vs_pad_after": "closer",
+   "other_arm_in_contact": "no",
+   "evidence": ["00_start.jpg", "01_close_hold1_L.jpg", "02_during_hold1_L.jpg", "03_during_hold1_L.jpg", "04_during_hold1_L.jpg", "05_during_hold1_L.jpg", "06_during_hold1_L.jpg", "07_during_hold1_L.jpg", "08_during_hold1_L.jpg", "09_release_hold1_L.jpg"],
+   "note": "Fist pushed the outer side of the crossbar rightward onto the pad, the T turned into alignment near the pad (by 06), then the fist lifted and briefly touched the far side near the stem-crossbar junction for a tiny nudge toward the robot before release."
+  }
+ ],
+ "order": "slide then turn",
+ "T_ever_lifted": "no",
+ "last_clear_view_of_result": "11_end.jpg",
+ "offset_in_that_view": "aligned",
+ "end_view_blocked_by_arm": "no",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "Single continuous left-arm hold did both the slide and the turn; the gripper stayed closed for about 2 s after the T was already on the pad (06-08) for a small final touch-up."
+}

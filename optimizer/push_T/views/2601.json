@@ -1,0 +1,42 @@
+{
+ "episode": 2601,
+ "pad_visible_at_start": "partly",
+ "T_vs_pad_at_start": "T is far to the robot's left of the pad (about half the head-view width), at about the same depth; T stem points up-right while the pad stem points up-left, so it must turn roughly 60 degrees counterclockwise (pad pose read from 06, it is hidden under the right gripper at start)",
+ "rotation_needed_at_start": "large",
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "gripper_shape": "closed fist",
+   "contact_on_T": "end of the crossbar",
+   "push_directions": ["to robot's right"],
+   "turned_T": "counterclockwise seen from above",
+   "position_vs_pad_after": "closer",
+   "angle_vs_pad_after": "closer",
+   "other_arm_in_contact": "no",
+   "evidence": ["00_start.jpg", "01_close_hold1_L.jpg", "02_during_hold1_L.jpg", "03_during_hold1_L.jpg", "04_during_hold1_L.jpg", "05_during_hold1_L.jpg", "06_release_hold1_L.jpg"],
+   "note": "The fist first pushed the left end of the crossbar (02), turning the T about 60 degrees counterclockwise, then sat in the corner where stem meets crossbar (03-04) and slid it right, leaving it angle-matched but about two T-lengths left of the pad."
+  },
+  {
+   "hold": 2,
+   "arm": "R",
+   "gripper_shape": "closed fist",
+   "contact_on_T": "where stem meets crossbar",
+   "push_directions": ["to robot's right", "toward robot"],
+   "turned_T": "no",
+   "position_vs_pad_after": "closer",
+   "angle_vs_pad_after": "about the same",
+   "other_arm_in_contact": "no",
+   "evidence": ["06_release_hold1_L.jpg", "07_close_hold2_R.jpg", "08_during_hold2_R.jpg", "09_during_hold2_R.jpg", "10_during_hold2_R.jpg", "11_during_hold2_R.jpg", "13_during_hold2_R.jpg", "14_during_hold2_R.jpg", "15_during_hold2_R.jpg", "17_during_hold2_R.jpg", "19_during_hold2_R.jpg", "21_release_hold2_R.jpg"],
+   "note": "The main push (07-11) from the T's left side at the stem-crossbar junction slid it onto the pad, and 12-20 were small corrective touches near the stem end and crossbar end with the angle wobbling only a few degrees."
+  }
+ ],
+ "order": "turn then slide",
+ "T_ever_lifted": "no",
+ "last_clear_view_of_result": "21_release_hold2_R.jpg",
+ "offset_in_that_view": "small offset",
+ "end_view_blocked_by_arm": "yes",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "The right arm's resting pose sits right over the pad, hiding the pad at start and the final T at settle/end. In 21 the head view shows no gray around the crossbar but the stem end is under the gripper, and the right wrist view shows a thin tapering gray strip along the stem, i.e. a slight residual angle/position offset."
+}

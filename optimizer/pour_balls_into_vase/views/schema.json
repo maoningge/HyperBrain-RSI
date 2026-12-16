@@ -1,0 +1,30 @@
+{
+ "episode": 0,
+ "cup_side_at_start": "left|center|right|unclear",
+ "vase_side_at_start": "left|center|right|unclear",
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L|R (copy from the label)",
+   "object": "cup|vase|none|unclear",
+   "cup_state_at_close": "upright on the table|lying on the table|in the other gripper|n/a|unclear",
+   "grip": "cup rim|cup wall|cup bottom|vase body|other|unclear",
+   "actions": ["[multi] pick up the cup|hand the cup to the other arm|take the cup from the other arm|pour|steady or move the vase|put the cup down|other|unclear"],
+   "cup_position_when_pouring": "to the vase's left|to the vase's right|on the vase's near side (robot side)|on the vase's far side|n/a|unclear",
+   "pour_tilt_direction": "toward robot left|toward robot right|away from robot|toward robot|n/a|unclear",
+   "handover_where": "<a few words: where relative to the vase and the robot, and how high above the table; or n/a>",
+   "release_where": "cup on the table upright|cup on the table not upright|cup in the other gripper|vase on the table|n/a|unclear",
+   "cup_put_down_where": "<a few words relative to the vase, or n/a>",
+   "evidence": ["<file names>"],
+   "note": "<at most one sentence, or empty>"
+  }
+ ],
+ "handover": "yes|no|unclear",
+ "first_frame_cup_seen_empty": "<file name, or unclear>",
+ "balls_left_in_cup_at_end": "none|some|unclear",
+ "balls_seen_outside_vase_at_end": "none seen|some seen|unclear",
+ "cup_upright_at_end": "yes|no|unclear",
+ "end_grippers_open": "yes|no|unclear",
+ "end_arms_back_like_start": "yes|no|unclear",
+ "unusual": "<at most two sentences, or empty>"
+}

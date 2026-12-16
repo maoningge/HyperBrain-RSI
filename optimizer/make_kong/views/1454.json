@@ -1,0 +1,109 @@
+{
+ "episode": "1454",
+ "opponent": {
+  "opponent_tiles_at_start": "4",
+  "discarded_tile": "O3",
+  "discard_fell": "toward the robot, face up",
+  "discard_face": "small red, blue and green bamboo-style sticks; count not legible",
+  "discard_face_readable_in": ["none"],
+  "first_frame_opponent_arm_back_up": "04_before.jpg",
+  "robot_arms_moved_before_that": "no",
+  "discard_touched_by_robot_later": "no",
+  "evidence": ["00_start.jpg", "02_before.jpg", "03_before.jpg", "04_before.jpg", "05_before.jpg", "16_close_hold3_R.jpg", "18_during_hold3_R.jpg", "22_end.jpg"]
+ },
+ "hand_row": {
+  "upright_tiles_at_start": "unclear",
+  "faces_point": "toward the robot",
+  "faces_readable_in_head_view_at_start": "partly",
+  "matching_tiles": "1, 2, 3",
+  "matching_tiles_side_by_side": "yes",
+  "matching_faces_same_as_discard": "unclear",
+  "evidence": ["00_start.jpg", "05_before.jpg", "07_during_hold1_L.jpg", "09_during_hold1_L.jpg", "11_release_hold1_L.jpg", "22_end.jpg"]
+ },
+ "flat_stacks_at_start": {
+  "where": "beyond the left end of the row",
+  "layout": "two stacks of two face-down tiles, behind and slightly left of the row's left end, one nearer the robot than the other",
+  "evidence": ["00_start.jpg", "12_after_hold1_L.jpg"]
+ },
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "purpose": ["push hand tiles down"],
+   "gripper_shape": "closed fist",
+   "tiles_pushed": "1, 2, 3",
+   "pushed_tiles_fell": "away from the robot, face up",
+   "stack_taken_from": "n/a",
+   "tile_taken": "n/a",
+   "grip_on_tile": "n/a",
+   "tile_orientation_at_close": "n/a",
+   "tile_orientation_at_release": "n/a",
+   "carry_path": "n/a",
+   "where_this_hold_ends": "at the left end of the row, over the pushed-down tiles",
+   "other_tiles_disturbed": "no",
+   "evidence": ["06_close_hold1_L.jpg", "07_during_hold1_L.jpg", "08_during_hold1_L.jpg", "09_during_hold1_L.jpg", "10_during_hold1_L.jpg", "11_release_hold1_L.jpg", "12_after_hold1_L.jpg"],
+   "note": "Closed fist tipped tiles 1, 2, 3 over one at a time from left to right; tile 3 landed slightly rotated."
+  },
+  {
+   "hold": 2,
+   "arm": "L",
+   "purpose": ["take a tile from a flat stack"],
+   "gripper_shape": "holding a tile",
+   "tiles_pushed": "n/a",
+   "pushed_tiles_fell": "n/a",
+   "stack_taken_from": "the stack nearer the robot",
+   "tile_taken": "top tile",
+   "grip_on_tile": "jaws on the tile's two short ends",
+   "tile_orientation_at_close": "lying flat, face down",
+   "tile_orientation_at_release": "tilted",
+   "carry_path": "behind the row (opponent side)",
+   "where_this_hold_ends": "just behind the middle of the row, at the handover",
+   "other_tiles_disturbed": "no",
+   "evidence": ["12_after_hold1_L.jpg", "13_close_hold2_L.jpg", "14_during_hold2_L.jpg", "15_during_hold2_L.jpg", "16_close_hold3_R.jpg", "17_release_hold2_L.jpg", "22_end.jpg"],
+   "note": "Picked the near stack's top tile flat, rotated it up on the way and let go after the right gripper had closed on it."
+  },
+  {
+   "hold": 3,
+   "arm": "R",
+   "purpose": ["take the tile from the other gripper", "stand the tile in the row"],
+   "gripper_shape": "holding a tile",
+   "tiles_pushed": "n/a",
+   "pushed_tiles_fell": "n/a",
+   "stack_taken_from": "n/a",
+   "tile_taken": "n/a",
+   "grip_on_tile": "jaws on its face and back",
+   "tile_orientation_at_close": "tilted",
+   "tile_orientation_at_release": "standing upright",
+   "carry_path": "behind the row (opponent side)",
+   "where_this_hold_ends": "at the right end of the row",
+   "other_tiles_disturbed": "no",
+   "evidence": ["16_close_hold3_R.jpg", "17_release_hold2_L.jpg", "18_during_hold3_R.jpg", "19_during_hold3_R.jpg", "20_release_hold3_R.jpg", "22_end.jpg"],
+   "note": "Took the tile from the left gripper behind the row's middle, carried it to the right and stood it at the row's right end."
+  }
+ ],
+ "handover": {
+  "happened": "yes",
+  "where": "just behind the middle of the row, raised above the table",
+  "tile_orientation_at_handover": "tilted",
+  "giving_gripper_opened_after_taking_gripper_closed": "yes",
+  "evidence": ["15_during_hold2_L.jpg", "16_close_hold3_R.jpg", "17_release_hold2_L.jpg", "18_during_hold3_R.jpg"]
+ },
+ "placement": {
+  "tile_stands_upright_after_release": "yes",
+  "where_relative_to_row": "right end, in line with the row",
+  "gap_to_neighbour_like_others": "yes",
+  "face_points": "toward the robot",
+  "lowered_to_table_before_release": "yes",
+  "evidence": ["19_during_hold3_R.jpg", "20_release_hold3_R.jpg", "21_settle.jpg", "22_end.jpg"]
+ },
+ "end": {
+  "three_matching_tiles_flat_face_up": "yes",
+  "all_other_hand_tiles_upright": "yes",
+  "drawn_tile_upright_at_row_end": "yes",
+  "near_stack_tiles_left": "1",
+  "far_stack_untouched": "yes",
+  "grippers_open": "yes",
+  "arms_back_like_start": "no"
+ },
+ "unusual": ""
+}

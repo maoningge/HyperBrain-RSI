@@ -1,0 +1,73 @@
+{
+ "episode": "<episode number>",
+ "opponent": {
+  "opponent_tiles_at_start": "<count of upright tiles in the opponent's short row beyond your row, or unclear>",
+  "discarded_tile": "O1|O2|O3|O4|unclear (opponent row ids, left to right in the head view at start)",
+  "discard_fell": "toward the robot, face up|away from the robot|stayed upright|unclear",
+  "discard_face": "<what is printed on the discarded tile, a few words, or unclear>",
+  "discard_face_readable_in": ["[multi] head|left wrist|right wrist|none"],
+  "first_frame_opponent_arm_back_up": "<file name of the first frame where the opponent's arm has left the tiles and is back up, or unclear>",
+  "robot_arms_moved_before_that": "yes|no|same frame|unclear",
+  "discard_touched_by_robot_later": "yes|no|unclear",
+  "evidence": ["<file names>"]
+ },
+ "hand_row": {
+  "upright_tiles_at_start": "<count, or unclear>",
+  "faces_point": "toward the robot|away from the robot|unclear",
+  "faces_readable_in_head_view_at_start": "yes|partly|no",
+  "matching_tiles": "<positions counted 1..N from the robot's left, e.g. 7, 8, 9; or unclear>",
+  "matching_tiles_side_by_side": "yes|no|unclear",
+  "matching_faces_same_as_discard": "yes|no|unclear",
+  "evidence": ["<file names>"]
+ },
+ "flat_stacks_at_start": {
+  "where": "beyond the left end of the row|beyond the right end of the row|elsewhere|unclear",
+  "layout": "<e.g. two stacks of two face-down tiles, one nearer the robot than the other; or unclear>",
+  "evidence": ["<file names>"]
+ },
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L|R (copy from the label)",
+   "purpose": ["[multi] push hand tiles down|take a tile from a flat stack|take the tile from the other gripper|stand the tile in the row|other|unclear"],
+   "gripper_shape": "closed fist|holding a tile|unclear",
+   "tiles_pushed": "<row positions pushed in this hold, in order, e.g. 7, 8, 9; or n/a>",
+   "pushed_tiles_fell": "away from the robot, face up|toward the robot, face down|sideways|mixed|n/a|unclear",
+   "stack_taken_from": "the stack nearer the robot|the stack farther from the robot|n/a|unclear",
+   "tile_taken": "top tile|lower tile|n/a|unclear",
+   "grip_on_tile": "jaws on the tile's two short ends|jaws on its two long edges|jaws on its face and back|n/a|unclear",
+   "tile_orientation_at_close": "lying flat, face down|lying flat, face up|standing upright|tilted|n/a|unclear",
+   "tile_orientation_at_release": "lying flat, face down|lying flat, face up|standing upright|tilted|n/a|unclear",
+   "carry_path": "behind the row (opponent side)|over the standing row|in front of the row (robot side)|did not cross the row|n/a|unclear",
+   "where_this_hold_ends": "<a few words: e.g. above the middle of the row, at the right end of the row; or unclear>",
+   "other_tiles_disturbed": "yes|no|unclear",
+   "evidence": ["<file names>"],
+   "note": "<at most one sentence, or empty>"
+  }
+ ],
+ "handover": {
+  "happened": "yes|no|unclear",
+  "where": "<a few words, e.g. above the middle of the table, behind the row; or unclear>",
+  "tile_orientation_at_handover": "lying flat|standing upright|tilted|n/a|unclear",
+  "giving_gripper_opened_after_taking_gripper_closed": "yes|no|n/a|unclear",
+  "evidence": ["<file names>"]
+ },
+ "placement": {
+  "tile_stands_upright_after_release": "yes|no|unclear",
+  "where_relative_to_row": "right end, in line with the row|left end, in line with the row|elsewhere|unclear",
+  "gap_to_neighbour_like_others": "yes|larger|smaller or touching|unclear",
+  "face_points": "toward the robot|away from the robot|sideways|unclear",
+  "lowered_to_table_before_release": "yes|no, dropped|unclear",
+  "evidence": ["<file names>"]
+ },
+ "end": {
+  "three_matching_tiles_flat_face_up": "yes|no|unclear",
+  "all_other_hand_tiles_upright": "yes|no|unclear",
+  "drawn_tile_upright_at_row_end": "yes|no|unclear",
+  "near_stack_tiles_left": "<count, or unclear>",
+  "far_stack_untouched": "yes|no|unclear",
+  "grippers_open": "yes|no|unclear",
+  "arms_back_like_start": "yes|no|unclear"
+ },
+ "unusual": "<at most two sentences, or empty>"
+}

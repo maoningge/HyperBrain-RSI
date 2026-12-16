@@ -1,0 +1,119 @@
+{
+ "episode": 1423,
+ "opponent": {
+  "opponent_tiles_at_start": "4",
+  "discarded_tile": "O2",
+  "discard_fell": "toward the robot, face up",
+  "discard_face": "four of bamboo (4 green sticks)",
+  "discard_face_readable_in": ["left wrist"],
+  "first_frame_opponent_arm_back_up": "05_before.jpg",
+  "robot_arms_moved_before_that": "no",
+  "evidence": ["00_start.jpg", "03_before.jpg", "04_before.jpg", "05_before.jpg", "09_release_hold1_L.jpg"]
+ },
+ "hand_row": {
+  "upright_tiles_at_start": "14",
+  "faces_point": "toward the robot",
+  "faces_readable_in_head_view_at_start": "partly",
+  "matching_tiles": "7, 8, 9",
+  "matching_tiles_side_by_side": "yes",
+  "matching_faces_same_as_discard": "yes",
+  "evidence": ["00_start.jpg", "05_before.jpg", "09_release_hold1_L.jpg", "10_close_hold2_R.jpg", "11_release_hold2_R.jpg", "22_end.jpg"]
+ },
+ "flat_stacks_at_start": {
+  "where": "left of the row",
+  "layout": "two stacks of two face-down tiles, one nearer the robot than the other, just beyond the left end of the row",
+  "evidence": ["00_start.jpg", "05_before.jpg", "12_after_hold2_R.jpg"]
+ },
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "purpose": "push hand tiles down",
+   "gripper_shape": "closed fist",
+   "tiles_pushed": "7, 8",
+   "push_contact": "unclear",
+   "pushed_tiles_fell": "away from the robot, face up",
+   "stack_taken_from": "n/a",
+   "tile_taken": "n/a",
+   "tile_orientation_while_held": "n/a",
+   "where_this_hold_ends": "just behind the row over the three 中 tiles, left of the pushed tiles",
+   "carried_above_standing_tiles": "n/a",
+   "other_tiles_disturbed": "no",
+   "evidence": ["06_close_hold1_L.jpg", "07_during_hold1_L.jpg", "08_during_hold1_L.jpg", "09_release_hold1_L.jpg"],
+   "note": "Tile 7 was already flat at 07 and the fist was on tile 8 at 08; fingertips hide the exact contact point."
+  },
+  {
+   "hold": 2,
+   "arm": "R",
+   "purpose": "push hand tiles down",
+   "gripper_shape": "closed fist",
+   "tiles_pushed": "9",
+   "push_contact": "unclear",
+   "pushed_tiles_fell": "away from the robot, face up",
+   "stack_taken_from": "n/a",
+   "tile_taken": "n/a",
+   "tile_orientation_while_held": "n/a",
+   "where_this_hold_ends": "at the row by position 10, just right of the pushed tiles",
+   "carried_above_standing_tiles": "n/a",
+   "other_tiles_disturbed": "no",
+   "evidence": ["10_close_hold2_R.jpg", "11_release_hold2_R.jpg", "12_after_hold2_R.jpg"],
+   "note": "Tile 9 fell beside tiles 7 and 8, giving three face-up four-of-bamboo tiles in a row beyond the hand row."
+  },
+  {
+   "hold": 3,
+   "arm": "L",
+   "purpose": "take a tile from a flat stack",
+   "gripper_shape": "holding a tile",
+   "tiles_pushed": "n/a",
+   "push_contact": "n/a",
+   "pushed_tiles_fell": "n/a",
+   "stack_taken_from": "the stack nearer the robot",
+   "tile_taken": "top tile",
+   "tile_orientation_while_held": "tilted",
+   "where_this_hold_ends": "above the pushed matching tiles, just beyond the middle of the row (handover point)",
+   "carried_above_standing_tiles": "n/a",
+   "other_tiles_disturbed": "no",
+   "evidence": ["12_after_hold2_R.jpg", "13_close_hold3_L.jpg", "14_during_hold3_L.jpg", "15_during_hold3_L.jpg", "16_close_hold4_R.jpg", "17_release_hold3_L.jpg", "19_during_hold4_R.jpg"],
+   "note": "Grasped face down from straight above (13), then the wrist pitched so the tile was tilted while carried beyond the row to the middle."
+  },
+  {
+   "hold": 4,
+   "arm": "R",
+   "purpose": "take the tile from the other gripper",
+   "gripper_shape": "holding a tile",
+   "tiles_pushed": "n/a",
+   "push_contact": "n/a",
+   "pushed_tiles_fell": "n/a",
+   "stack_taken_from": "n/a",
+   "tile_taken": "n/a",
+   "tile_orientation_while_held": "standing upright",
+   "where_this_hold_ends": "at the right end of the row, tile stood as position 15",
+   "carried_above_standing_tiles": "unclear",
+   "other_tiles_disturbed": "no",
+   "evidence": ["16_close_hold4_R.jpg", "17_release_hold3_L.jpg", "18_during_hold4_R.jpg", "19_during_hold4_R.jpg", "20_release_hold4_R.jpg"],
+   "note": "Same hold also stood the tile in the row: tilted at handover, roughly flat at 18, upright by 19."
+  }
+ ],
+ "handover": {
+  "happened": "yes",
+  "where": "above the pushed matching tiles, just beyond the middle of the row",
+  "tile_orientation_at_handover": "tilted",
+  "evidence": ["15_during_hold3_L.jpg", "16_close_hold4_R.jpg", "17_release_hold3_L.jpg", "18_during_hold4_R.jpg"]
+ },
+ "placement": {
+  "tile_stands_upright_after_release": "yes",
+  "where_relative_to_row": "right end, in line with the row",
+  "gap_to_neighbour_like_others": "yes",
+  "face_points": "toward the robot",
+  "lowered_to_table_before_release": "yes",
+  "evidence": ["19_during_hold4_R.jpg", "20_release_hold4_R.jpg", "21_settle.jpg", "22_end.jpg"]
+ },
+ "end": {
+  "three_matching_tiles_flat_face_up": "yes",
+  "all_other_hand_tiles_upright": "yes",
+  "drawn_tile_upright_at_row_end": "yes",
+  "grippers_open": "yes",
+  "arms_back_like_start": "no"
+ },
+ "unusual": "The episode ends 0.08 s after the last release (settle and end are the same frame at 15.2 s), so the right arm is still at the row end. The discarded tile was never touched and stays in front of the opponent."
+}

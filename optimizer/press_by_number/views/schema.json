@@ -1,0 +1,25 @@
+{
+ "episode": 0,
+ "card_numbers_left_to_right": ["<digit or unclear>", "<digit or unclear>"],
+ "buttons_left_to_right": ["<color>", "<color>", "<color>"],
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L|R (copy from the label)",
+   "button": "button 1 (leftmost)|button 2|button 3 (rightmost)|none|unclear",
+   "button_color": "red|blue|n/a|unclear",
+   "card_behind_that_button": "<digit, none, or unclear>",
+   "contact_point": "center of the button|rim of the button|unclear",
+   "gripper_shape": "closed fist, fingertips down|closed fist, tilted|other|unclear",
+   "arm_back_at_start_pose_after_release": "yes|no|unclear",
+   "other_arm_during": "at its start pose|moving|over a button|pressing a button|unclear",
+   "evidence": ["<file names>"],
+   "note": "<at most one sentence, or empty>"
+  }
+ ],
+ "order_of_buttons": "<e.g. button 1, button 3, button 2, button 3; or unclear>",
+ "which_arm_pressed_which": "<e.g. left arm: buttons 1 and 2; right arm: button 3; or unclear>",
+ "end_grippers_open": "yes|no|unclear",
+ "end_arms_back_like_start": "yes|no|unclear",
+ "unusual": "<at most two sentences, or empty>"
+}

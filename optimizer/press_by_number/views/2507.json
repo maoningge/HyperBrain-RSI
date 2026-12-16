@@ -1,0 +1,64 @@
+{
+ "episode": 2507,
+ "card_numbers_left_to_right": ["2", "9"],
+ "buttons_left_to_right": ["red", "red", "blue"],
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "button": "button 1 (leftmost)",
+   "button_color": "red",
+   "card_behind_that_button": "2",
+   "contact_point": "center of the button",
+   "gripper_shape": "closed fist, fingertips down",
+   "arm_back_at_start_pose_after_release": "yes",
+   "other_arm_during": "at its start pose",
+   "evidence": ["00_start.jpg", "01_close_hold1_L.jpg", "02_during_hold1_L.jpg", "03_during_hold1_L.jpg", "04_close_hold2_R.jpg", "05_release_hold1_L.jpg", "06_during_hold2_R.jpg", "07_during_hold2_R.jpg"],
+   "note": "Gripper closed at the start pose (01) and then moved over button 1; the left arm was still returning in 06 and back at start pose in 07."
+  },
+  {
+   "hold": 2,
+   "arm": "R",
+   "button": "button 3 (rightmost)",
+   "button_color": "blue",
+   "card_behind_that_button": "none",
+   "contact_point": "center of the button",
+   "gripper_shape": "closed fist, fingertips down",
+   "arm_back_at_start_pose_after_release": "yes",
+   "other_arm_during": "moving",
+   "evidence": ["04_close_hold2_R.jpg", "05_release_hold1_L.jpg", "06_during_hold2_R.jpg", "07_during_hold2_R.jpg", "08_close_hold3_L.jpg", "09_release_hold2_R.jpg", "10_during_hold3_L.jpg"],
+   "note": "Blue was pressed before button 2; the left arm was over button 1 at close (04), returning in 06, and at its start pose in 07-08."
+  },
+  {
+   "hold": 3,
+   "arm": "L",
+   "button": "button 2",
+   "button_color": "red",
+   "card_behind_that_button": "9",
+   "contact_point": "center of the button",
+   "gripper_shape": "closed fist, fingertips down",
+   "arm_back_at_start_pose_after_release": "yes",
+   "other_arm_during": "at its start pose",
+   "evidence": ["08_close_hold3_L.jpg", "10_during_hold3_L.jpg", "11_during_hold3_L.jpg", "12_during_hold3_L.jpg", "13_during_hold3_L.jpg", "14_during_hold3_L.jpg", "15_during_hold3_L.jpg", "16_close_hold4_R.jpg", "17_release_hold3_L.jpg", "18_during_hold4_R.jpg", "19_during_hold4_R.jpg"],
+   "note": "Frame 10 shows the gripper in transit between buttons 1 and 2; button size in the left wrist view changes across 11-15, consistent with repeated up-down presses."
+  },
+  {
+   "hold": 4,
+   "arm": "R",
+   "button": "button 3 (rightmost)",
+   "button_color": "blue",
+   "card_behind_that_button": "none",
+   "contact_point": "center of the button",
+   "gripper_shape": "closed fist, fingertips down",
+   "arm_back_at_start_pose_after_release": "yes",
+   "other_arm_during": "moving",
+   "evidence": ["16_close_hold4_R.jpg", "17_release_hold3_L.jpg", "18_during_hold4_R.jpg", "19_during_hold4_R.jpg", "20_release_hold4_R.jpg", "21_settle.jpg", "22_after_hold4_R.jpg", "23_end.jpg"],
+   "note": "The left arm was over button 2 at close (16), returning in 18 and at start pose in 19-20; the right arm was still returning in 21-22 and at start pose in 23."
+  }
+ ],
+ "order_of_buttons": "button 1, button 3, button 2, button 3",
+ "which_arm_pressed_which": "left arm: buttons 1 and 2; right arm: button 3 (twice)",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "The right arm went to the blue button twice: once at about 3-5 s, between the two red-button holds, and again at about 13-15 s at the end. The episode did not end after the first blue contact, so it is unclear whether that first contact actually depressed the button."
+}

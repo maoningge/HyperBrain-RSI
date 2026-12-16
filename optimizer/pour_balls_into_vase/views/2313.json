@@ -1,0 +1,30 @@
+{
+ "episode": 2313,
+ "cup_side_at_start": "left",
+ "vase_side_at_start": "left",
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "object": "cup",
+   "cup_state_at_close": "upright on the table",
+   "grip": "cup wall",
+   "actions": ["pick up the cup", "pour", "put the cup down"],
+   "cup_position_when_pouring": "to the vase's left",
+   "pour_tilt_direction": "toward robot right",
+   "handover_where": "n/a",
+   "release_where": "cup on the table upright",
+   "cup_put_down_where": "just right of the vase and slightly nearer the robot, about where it started",
+   "evidence": ["00_start.jpg", "01_close_hold1_L.jpg", "03_during_hold1_L.jpg", "05_during_hold1_L.jpg", "06_during_hold1_L.jpg", "07_during_hold1_L.jpg", "09_release_hold1_L.jpg", "11_after_hold1_L.jpg"],
+   "note": "Cup started right of the vase, was lifted and carried around to the vase's left side, tipped rightward over the vase mouth, then returned near its start spot."
+  }
+ ],
+ "handover": "no",
+ "first_frame_cup_seen_empty": "07_during_hold1_L.jpg",
+ "balls_left_in_cup_at_end": "none",
+ "balls_seen_outside_vase_at_end": "none seen",
+ "cup_upright_at_end": "yes",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": ""
+}

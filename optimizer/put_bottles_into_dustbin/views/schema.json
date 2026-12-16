@@ -1,0 +1,29 @@
+{
+ "episode": 0,
+ "dustbin_side": "left|right|unclear",
+ "bottles": [{"id": "B1", "look": "<a few words>", "size": "small|medium|large|unclear", "state": "standing|lying|unclear", "side": "left|center|right"}],
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L|R (copy from the label)",
+   "bottle": "B1|B2|B3|B4|none|unclear",
+   "bottle_state_at_close": "standing|lying|in the other gripper|unclear",
+   "grip": "upper body near the cap|middle of the body|lower body|unclear",
+   "approach": "from above|from the side|unclear",
+   "actions": ["[multi] pick up from the table|hand over to the other arm|take from the other arm|drop into the dustbin|reposition on the table|other|unclear"],
+   "handover_where": "<a few words: where over the table and how high; or n/a>",
+   "release_where": "above the dustbin|on the table|into the other gripper|unclear",
+   "bottle_after_release": "seen inside the dustbin|left the table and not seen elsewhere|on the table|in the other gripper|unclear",
+   "other_arm_moving_at_same_time": "yes|no|unclear",
+   "evidence": ["<file names>"],
+   "note": "<at most one sentence, or empty>"
+  }
+ ],
+ "order_dropped": "<bottle ids in the order they went into the dustbin, or unclear>",
+ "handovers": "<number, or unclear>",
+ "handover_bottles_started_on": "left|right|both|none|unclear",
+ "bottles_left_on_table_at_end": "0|1|2|3|4|unclear",
+ "end_grippers_open": "yes|no|unclear",
+ "end_arms_back_like_start": "yes|no|unclear",
+ "unusual": "<at most two sentences, or empty>"
+}

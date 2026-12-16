@@ -1,0 +1,64 @@
+{
+ "episode": 2508,
+ "card_numbers_left_to_right": ["9", "1"],
+ "buttons_left_to_right": ["red", "red", "blue"],
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "button": "button 1 (leftmost)",
+   "button_color": "red",
+   "card_behind_that_button": "9",
+   "contact_point": "center of the button",
+   "gripper_shape": "closed fist, fingertips down",
+   "arm_back_at_start_pose_after_release": "yes",
+   "other_arm_during": "at its start pose",
+   "evidence": ["01_close_hold1_L.jpg", "02_during_hold1_L.jpg", "03_during_hold1_L.jpg", "04_during_hold1_L.jpg", "05_during_hold1_L.jpg", "06_during_hold1_L.jpg", "07_during_hold1_L.jpg", "09_release_hold1_L.jpg", "10_during_hold2_R.jpg", "11_during_hold2_R.jpg"],
+   "note": "Fist closed at the start pose, then about 7 s over button 1 with visible up-down between contact (03, 04, 07) and lifted (02, 05, 06), so several presses, but the count cannot be read from keyframes."
+  },
+  {
+   "hold": 2,
+   "arm": "R",
+   "button": "button 3 (rightmost)",
+   "button_color": "blue",
+   "card_behind_that_button": "none",
+   "contact_point": "center of the button",
+   "gripper_shape": "closed fist, fingertips down",
+   "arm_back_at_start_pose_after_release": "yes",
+   "other_arm_during": "moving",
+   "evidence": ["08_close_hold2_R.jpg", "10_during_hold2_R.jpg", "11_during_hold2_R.jpg", "12_close_hold3_L.jpg", "13_release_hold2_R.jpg", "14_during_hold3_L.jpg", "15_during_hold3_L.jpg"],
+   "note": "Left arm was still over button 1 at this hold's close (08, 09), returning at 10, and back at its start pose from 11 on."
+  },
+  {
+   "hold": 3,
+   "arm": "L",
+   "button": "button 2",
+   "button_color": "red",
+   "card_behind_that_button": "1",
+   "contact_point": "center of the button",
+   "gripper_shape": "closed fist, fingertips down",
+   "arm_back_at_start_pose_after_release": "yes",
+   "other_arm_during": "at its start pose",
+   "evidence": ["12_close_hold3_L.jpg", "14_during_hold3_L.jpg", "15_during_hold3_L.jpg", "16_close_hold4_R.jpg", "17_release_hold3_L.jpg", "18_during_hold4_R.jpg", "19_during_hold4_R.jpg"],
+   "note": "Right arm was still raised over the blue button at this hold's close (12), then at its start pose in 14 to 17; only one contact frame (15) is visible."
+  },
+  {
+   "hold": 4,
+   "arm": "R",
+   "button": "button 3 (rightmost)",
+   "button_color": "blue",
+   "card_behind_that_button": "none",
+   "contact_point": "center of the button",
+   "gripper_shape": "closed fist, fingertips down",
+   "arm_back_at_start_pose_after_release": "yes",
+   "other_arm_during": "moving",
+   "evidence": ["16_close_hold4_R.jpg", "17_release_hold3_L.jpg", "18_during_hold4_R.jpg", "19_during_hold4_R.jpg", "20_release_hold4_R.jpg", "21_settle.jpg", "22_after_hold4_R.jpg", "23_end.jpg"],
+   "note": "Left arm was over button 2 at this hold's close (16, 17), returning at 18, and at its start pose from 19 on."
+  }
+ ],
+ "order_of_buttons": "button 1, button 3, button 2, button 3",
+ "which_arm_pressed_which": "left arm: buttons 1 and 2; right arm: button 3 (twice)",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "The blue confirm button was pressed by the right arm in hold 2 (11, t=9.12 s), before red button 2 was pressed, yet the episode continued; the left arm then pressed button 2 and the right arm pressed blue a second time at the end. The keyframes cannot show whether the first blue press fully depressed or registered."
+}

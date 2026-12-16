@@ -1,0 +1,77 @@
+{
+ "episode": 2523,
+ "card_numbers_left_to_right": ["7", "9"],
+ "buttons_left_to_right": ["red", "red", "blue"],
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "button": "button 1 (leftmost)",
+   "button_color": "red",
+   "card_above_that_button": "7",
+   "gripper_shape_at_mid": "closed fist, fingertips down",
+   "presses_visible_in_frames": "1",
+   "other_arm_at_mid": "at its start pose",
+   "evidence": ["01_close_hold1_L.jpg", "02_mid_hold1_L.jpg", "05_close_hold2_R.jpg", "03_release_hold1_L.jpg", "04_after_hold1_L.jpg"],
+   "note": "The gripper closes at the home pose (01) and travels to the button as a fist; fingertips are on the cap center at 02 and higher above it at 05/03, so one press is visible, but the 7 required presses cannot be counted from these frames."
+  },
+  {
+   "hold": 2,
+   "arm": "R",
+   "button": "button 3 (rightmost)",
+   "button_color": "blue",
+   "card_above_that_button": "none",
+   "gripper_shape_at_mid": "closed fist, fingertips down",
+   "presses_visible_in_frames": "1",
+   "other_arm_at_mid": "at its start pose",
+   "evidence": ["03_release_hold1_L.jpg", "05_close_hold2_R.jpg", "06_mid_hold2_R.jpg", "09_close_hold3_L.jpg", "07_release_hold2_R.jpg", "08_after_hold2_R.jpg"],
+   "note": "Blue is touched here before red button 2 was ever pressed, with the fingertips meeting at the near rim of the cap rather than its center, so whether it was actually depressed is not visible."
+  },
+  {
+   "hold": 3,
+   "arm": "L",
+   "button": "button 2",
+   "button_color": "red",
+   "card_above_that_button": "9",
+   "gripper_shape_at_mid": "closed fist, fingertips down",
+   "presses_visible_in_frames": "1",
+   "other_arm_at_mid": "at its start pose",
+   "evidence": ["09_close_hold3_L.jpg", "10_mid_hold3_L.jpg", "13_close_hold4_R.jpg", "11_release_hold3_L.jpg", "12_after_hold3_L.jpg"],
+   "note": "Same pattern as hold 1: fingertips on the cap center at 10 and raised at 13/11; the 9 required presses cannot be counted from these frames."
+  },
+  {
+   "hold": 4,
+   "arm": "R",
+   "button": "button 3 (rightmost)",
+   "button_color": "blue",
+   "card_above_that_button": "none",
+   "gripper_shape_at_mid": "closed fist, fingertips down",
+   "presses_visible_in_frames": "1",
+   "other_arm_at_mid": "at its start pose",
+   "evidence": ["13_close_hold4_R.jpg", "14_mid_hold4_R.jpg", "15_release_hold4_R.jpg", "16_after_hold4_R.jpg"],
+   "note": "Second blue press, visually the same pose as hold 2 (06 and 14 are near-identical images)."
+  }
+ ],
+ "order_of_buttons": "button 1, button 3, button 2, button 3",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "Blue was pressed twice, the first time (hold 2) before red button 2 was pressed, which by the card rule should end the task early, yet the episode continues for another ~11 s to a second blue press. The arms return to the home pose between every press and each home-to-button move takes about 1 s, so the 'after' frames (04, 08, 12, 16) catch both arms mid-transit in low, sideways poses unlike the press poses.",
+ "questionnaire_feedback": {
+  "hard_to_answer": [
+   "presses_visible_in_frames: each hold has only one in-contact frame (mid), so repeated presses (7 and 9 required here) can never be counted; '1' is a sampling artifact, not the press count. Per-press keyframes (e.g. at each low point of the gripper height) or a height trace are needed.",
+   "holds[].button (blue holds): from a still frame I can see the fingertips touching the blue cap, but not whether the cap was depressed enough to register, which is exactly what decides the early-confirm question here.",
+   "close / release moments: the gripper closes at the home pose before travelling and opens above the button, and consecutive holds overlap by ~0.3 s, so 'close' frames mostly show the home pose and a hold's 'close' frame often shows the previous arm still at its button; the moments do not mark press start or end.",
+   "card_above_that_button: 'above' is ambiguous (in the head view the cards stand behind the buttons, farther from the robot); I read it as 'directly behind in the head view'."
+  ],
+  "options_that_did_not_fit": [
+   "other_arm_at_mid: fit in this episode, but there is no option for 'moving between home and a button'; in the after frames (04, 08, 12, 16) both arms are in transit, which matches none of the options."
+  ],
+  "missing_questions": [
+   "Was blue pressed before both red buttons were done (early confirm)? This is the main failure mode here and order_of_buttons only implies it.",
+   "Did the episode visibly end or freeze at the first blue press, or continue (task outcome / success as recorded)?",
+   "Where on the cap the fingertips land (center vs rim): red presses hit the center, blue presses landed at the near rim.",
+   "Whether the arm returns to the home pose between buttons (it does here every time), and which arm is assigned to which button (left = both reds, right = blue).",
+   "Hold duration from the labels (6.2 s for the 7-press button, 7.3 s for the 9-press button, 2.6 s for each blue) as the only available proxy for press count."
+  ]
+ }
+}

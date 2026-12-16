@@ -1,0 +1,42 @@
+{
+ "episode": 2648,
+ "pad_visible_at_start": "yes",
+ "T_vs_pad_at_start": "far to the robot's left of the pad at about the same depth, partly hidden under the open left gripper; stem points straight away from the robot, needs roughly 35-40 degrees counterclockwise",
+ "rotation_needed_at_start": "large",
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "gripper_shape": "closed fist",
+   "contact_on_T": "where stem meets crossbar",
+   "push_directions": ["to robot's right", "toward robot"],
+   "turned_T": "clockwise seen from above",
+   "position_vs_pad_after": "closer",
+   "angle_vs_pad_after": "farther",
+   "other_arm_in_contact": "no",
+   "evidence": ["01_close_hold1_L.jpg", "02_during_hold1_L.jpg", "03_during_hold1_L.jpg", "04_during_hold1_L.jpg", "05_during_hold1_L.jpg", "06_during_hold1_L.jpg", "07_during_hold1_L.jpg", "08_close_hold2_R.jpg", "09_release_hold1_L.jpg"],
+   "note": "Fist sat in the inner corner left of the stem and slid the T about 250 px right onto the pad (ending slightly nearer the robot); the head view is blocked by the arm in 03-07, and the turn of about 12 degrees clockwise is judged from the crossbar angle against the plank lines (about level in 01, right end tilted toward the robot in 09)."
+  },
+  {
+   "hold": 2,
+   "arm": "R",
+   "gripper_shape": "closed fist",
+   "contact_on_T": "end of the crossbar",
+   "push_directions": ["away from robot", "to robot's right", "to robot's left"],
+   "turned_T": "counterclockwise seen from above",
+   "position_vs_pad_after": "closer",
+   "angle_vs_pad_after": "closer",
+   "other_arm_in_contact": "no",
+   "evidence": ["08_close_hold2_R.jpg", "10_during_hold2_R.jpg", "11_during_hold2_R.jpg", "12_during_hold2_R.jpg", "13_during_hold2_R.jpg", "14_during_hold2_R.jpg", "15_during_hold2_R.jpg", "16_during_hold2_R.jpg", "17_during_hold2_R.jpg", "18_release_hold2_R.jpg"],
+   "note": "Head view blocked in 10-15; the right wrist view shows the T turned about 50 degrees to match the pad by 12, then a slight overshoot toward the robot's right (gray pad edge showing at the crossbar's lower-left end in 16-17), which was corrected by pushing the crossbar's upper-right end."
+  }
+ ],
+ "order": "slide then turn",
+ "T_ever_lifted": "no",
+ "last_clear_view_of_result": "20_end.jpg",
+ "offset_in_that_view": "aligned",
+ "end_view_blocked_by_arm": "no",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "At start the T is mostly hidden under the open left gripper, so its starting pose is read from 01, where it has not yet moved. The left arm slid the T onto the pad but turned it slightly the wrong way (clockwise), so the right arm made the whole counterclockwise turn and then a small overshoot-and-correct."
+}

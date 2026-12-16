@@ -1,13 +1,15 @@
 import ast
 import inspect
+import os
 import re
 from pathlib import Path
 
 from robo.client import Robo
 
 REPO = Path(__file__).resolve().parent.parent
-NOTES = REPO / "notes"
-TOOLS = REPO / "tools"
+BASE = Path(os.environ["HPP_OVERLAY"]) if os.environ.get("HPP_OVERLAY") else REPO
+NOTES = BASE / "notes"
+TOOLS = BASE / "tools"
 
 INSTRUCTIONS = """\
 # Role

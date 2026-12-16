@@ -1,0 +1,48 @@
+{
+ "episode": 0,
+ "pieces_at_start": {
+  "boards": "<the two long flat boards: which one is longer, which one is nearer the robot, colour>",
+  "supports": "<the identical small blocks: how many, colour, ids S1-S4 numbered left to right, which ids are on the left side and which on the right>",
+  "supports_long_side_points": "away from the robot|left-right|askew (more than about 20 degrees off both)|mixed|unclear",
+  "plank_side": "left|right|unclear",
+  "plank_long_side_points": "away from the robot|left-right|diagonal (more than about 20 degrees off both)|unclear",
+  "roof_side": "left|right|unclear",
+  "roof_ridge_points": "away from the robot|left-right|diagonal (more than about 20 degrees off both)|unclear"
+ },
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L|R (copy from the label)",
+   "object": "support|lower board|middle board|plank|roof|none|unclear",
+   "support_id": "S1|S2|S3|S4|n/a|unclear",
+   "grasp_point_side": "left|center|right|unclear (where this gripper is in the head view when it closes; for a board, the end it holds)",
+   "other_arm_holds_same_piece": "yes|no|unclear",
+   "grip": "support from above, fingers on its two long sides|support from above, fingers on its two short ends|board near one end, fingers on its near and far edges|plank from above, fingers on its two long sides|plank from above, fingers on its two short ends|roof from above, fingers on its two triangular faces|roof from above, fingers on its two sloped faces|other|unclear",
+   "gripper_pointing": "down|tilted|sideways|unclear",
+   "turned_while_carried": "no turn|small turn (under about 45 degrees)|about a quarter turn|other|unclear (compare the piece's heading in the head view at close and at release; the wrist camera turns with the gripper)",
+   "placed_on": "table|two supports|lower board|middle board|plank|unclear",
+   "support_place": "on the table beyond the lower board's far edge, toward its left end|on the table beyond the lower board's far edge, toward its right end|on the table elsewhere|on the lower board near its left end (outer quarter of its length)|on the lower board near its right end (outer quarter)|on the lower board elsewhere|n/a|unclear",
+   "support_long_side_at_release": "across the board it stands on or will hold|along that board|n/a|unclear",
+   "support_centered_across_lower_board": "yes|no|n/a|unclear",
+   "top_piece_heading_at_release": "plank long side along the boards|plank long side across the boards|roof ridge across the boards|roof ridge along the boards|n/a|unclear",
+   "release_contact": "resting on its target when the fingers opened|dropped from a visible height|unclear",
+   "after_release_resting_as_intended": "yes|no|unclear (boards and plank flat, supports standing, roof apex up, nothing moving at the after frame)",
+   "evidence": ["<file names>"],
+   "note": "<at most one sentence, or empty>"
+  }
+ ],
+ "build_order": "lower supports, lower board, upper supports, middle board, plank, roof|other (describe in unusual)|unclear",
+ "lower_layer_support_ids": "<two ids, or unclear>",
+ "middle_layer_support_ids": "<two ids, or unclear>",
+ "lower_layer_supports_carried_by": "one by each arm|both by the left arm|both by the right arm|unclear",
+ "middle_layer_supports_carried_by": "one by each arm|both by the left arm|both by the right arm|unclear",
+ "lower_board_end_position": "where it started|farther from the robot than where it started|nearer the robot|other|unclear",
+ "end_layers_centered": "yes|no|unclear",
+ "end_plank_long_side": "along the boards|across the boards|unclear",
+ "end_roof_ridge": "along the boards|across the boards|unclear",
+ "end_all_pieces_upright": "yes|no|unclear",
+ "end_grippers_open": "yes|no|unclear",
+ "end_arms_back_like_start": "yes|no|unclear",
+ "failed_or_repeated_placements": "none|<hold numbers and what went wrong>",
+ "unusual": "<at most two sentences, or empty>"
+}

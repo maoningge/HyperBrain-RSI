@@ -1,0 +1,30 @@
+{
+ "episode": 2354,
+ "cup_side_at_start": "right",
+ "vase_side_at_start": "center",
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "R",
+   "object": "cup",
+   "cup_state_at_close": "upright on the table",
+   "grip": "cup wall",
+   "actions": ["pick up the cup", "pour", "put the cup down"],
+   "cup_position_when_pouring": "to the vase's right",
+   "pour_tilt_direction": "toward robot left",
+   "handover_where": "n/a",
+   "release_where": "cup on the table upright",
+   "cup_put_down_where": "just right of the vase, about level with it (slightly farther from the robot than its start spot)",
+   "evidence": ["00_start.jpg", "01_close_hold1_R.jpg", "02_during_hold1_R.jpg", "03_during_hold1_R.jpg", "04_during_hold1_R.jpg", "05_during_hold1_R.jpg", "06_during_hold1_R.jpg", "07_release_hold1_R.jpg", "08_settle.jpg", "09_after_hold1_R.jpg"],
+   "note": "Right gripper grasped the cup wall from the cup's right side, raised it beside the vase and tilted it leftward so the balls rolled toward the vase (wrist view 04-05)."
+  }
+ ],
+ "handover": "no",
+ "first_frame_cup_seen_empty": "06_during_hold1_R.jpg",
+ "balls_left_in_cup_at_end": "none",
+ "balls_seen_outside_vase_at_end": "none seen",
+ "cup_upright_at_end": "yes",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": ""
+}

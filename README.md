@@ -1,8 +1,10 @@
 # HyperBrain-RSI
 
-**Contributor:** TBD; Claude (Anthropic) | **Paper:** Technical report in preparation (TBD) | **arXiv:** Not yet | **Original code:** This directory
-
 HyperBrain-RSI is an LLM agent for RoboDojo simulation: for each episode a model (GPT-6.2 Astra at reasoning effort xhigh, over an OpenAI chat endpoint) writes Python that drives the two arms through `robo` primitives (SAM3 perception, IK and cuRobo motion planning, grippers), guided by `notes/` and the task tools in `tools/`. The adapter supports `RoboDojo` / `arx_x5` / `joint`.
+
+<p align="center">
+  <img src="assets/architecture.svg" alt="HyperBrain-RSI Architecture" width="100%"/>
+</p>
 
 Shared conventions — argument meanings, checkpoint naming, split-machine deployment, `EVAL_ENV_TYPE` — are documented in the [XPolicyLab README](../../README.md). Official results: [RoboDojo LeaderBoard](https://robodojo-benchmark.com/LeaderBoard).
 
@@ -33,9 +35,29 @@ cd ../../..                 # back to the RoboDojo root, where the commands belo
 
 Not applicable: eval-only. There is no `process_data.sh`.
 
-## Training
+## Training (RSI Outer Loop)
 
-Not applicable: eval-only. There is no `train.sh` and no learned checkpoint.
+HyperBrain-RSI does not train neural weights (`train.sh` is not used); instead, `outer/` implements the API-driven recursive self-improvement (RSI) loop that iteratively refines `notes/tasks/<task>.md` and `tools/<task>/` from training-seed (seed 0) digests and accepts changes only when they improve mean official score on paired validation layouts (seed 1).
+
+```bash
+cd XPolicyLab/policy/HyperBrain-RSI
+
+# Model API settings for the RSI optimizer (falls back to HPP_API_* if HPP_OPT_* are unset)
+export HPP_OPT_KEY_FILE=/path/to/key
+# export HPP_OPT_API=openai                # openai | anthropic
+# export HPP_OPT_BASE_URL=<api_base_url>   # optional endpoint override
+# export HPP_OPT_MODEL=<model_id>          # optional model override
+# export HPP_OPT_PROXY=http://127.0.0.1:1080
+
+# Run the full automatic loop (start -> train -> digest -> API propose -> guard -> paired val -> decide/merge)
+python3 -m outer.loop run --task stack_bowls --launch --auto-merge
+
+# Or advance manually one phase at a time, and inspect current state / ledger
+python3 -m outer.loop step --task stack_bowls --launch
+python3 -m outer.loop status --task stack_bowls
+```
+
+See `outer/loop.py` and `outer/drivers/api.py` for full options (`--set`, `--state`, `dry-run`, `HPP_SSH_HOST`, `HPP_OVERLAYS`, `HPP_OUTER_STATE`).
 
 ## Evaluation
 

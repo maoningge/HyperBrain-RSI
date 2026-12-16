@@ -88,6 +88,16 @@ def git_version():
         return None
 
 
+def overlay_digest():
+    path = os.environ.get("HPP_OVERLAY")
+    if not path:
+        return None
+    try:
+        return json.loads((Path(path) / "OVERLAY.json").read_text()).get("digest")
+    except (OSError, ValueError):
+        return "unreadable"
+
+
 def read_summary(ep):
     try:
         return json.loads((ep.dir / "agent" / "summary.json").read_text())
@@ -128,7 +138,7 @@ class Episode:
         self.n_obs = 0
         self.events = open(self.dir / "events.jsonl", "a")
         self.meta = {"task": task, "instruction": None, "batch": batch,
-                     "repo_version": version, "executor": executor_kind(cfg),
+                     "repo_version": version, "overlay": overlay_digest(), "executor": executor_kind(cfg),
                      "started": datetime.now().isoformat(timespec="seconds"), "step_lim": self.step_lim}
         self.write_meta()
 
@@ -272,7 +282,7 @@ class RoboService:
                       "base_url": os.environ.get("HPP_API_BASE_URL") or cfg.get("executor_base_url"),
                       "key_file": os.environ.get("HPP_API_KEY_FILE") or cfg.get("key_file"),
                       "proxy": os.environ.get("HPP_API_PROXY") or cfg.get("executor_proxy"),
-                      "max_turns": int(cfg.get("max_turns", 100)), "max_wall_s": float(cfg.get("max_wall_s", 3600)),
+                      "max_turns": int(os.environ.get("HPP_MAX_TURNS") or cfg.get("max_turns", 100)), "max_wall_s": float(cfg.get("max_wall_s", 3600)),
                       "max_cost_usd": float(cfg.get("max_cost_usd", 2.0)),
                       "max_text_replies": int(cfg.get("max_text_replies", 20)),
                       "tool_timeout_s": float(cfg.get("tool_timeout_s", 900)),

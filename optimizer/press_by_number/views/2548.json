@@ -1,0 +1,64 @@
+{
+ "episode": 2548,
+ "card_numbers_left_to_right": ["8", "8"],
+ "buttons_left_to_right": ["red", "red", "blue"],
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "button": "button 1 (leftmost)",
+   "button_color": "red",
+   "card_behind_that_button": "8",
+   "contact_point": "center of the button",
+   "gripper_shape": "closed fist, fingertips down",
+   "arm_back_at_start_pose_after_release": "yes",
+   "other_arm_during": "at its start pose",
+   "evidence": ["00_start.jpg", "02_during_hold1_L.jpg", "03_during_hold1_L.jpg", "04_during_hold1_L.jpg", "05_during_hold1_L.jpg", "06_during_hold1_L.jpg", "07_during_hold1_L.jpg", "09_release_hold1_L.jpg", "10_during_hold2_R.jpg", "11_during_hold2_R.jpg"],
+   "note": "Wrist view alternates between button close (03, 04, 06) and farther (05, 07), so the arm pressed several times in one hold; the exact count cannot be seen at 1 frame per second."
+  },
+  {
+   "hold": 2,
+   "arm": "R",
+   "button": "button 3 (rightmost)",
+   "button_color": "blue",
+   "card_behind_that_button": "none",
+   "contact_point": "center of the button",
+   "gripper_shape": "closed fist, fingertips down",
+   "arm_back_at_start_pose_after_release": "yes",
+   "other_arm_during": "moving",
+   "evidence": ["08_close_hold2_R.jpg", "09_release_hold1_L.jpg", "10_during_hold2_R.jpg", "11_during_hold2_R.jpg", "12_close_hold3_L.jpg", "13_release_hold2_R.jpg", "14_during_hold3_L.jpg", "15_during_hold3_L.jpg"],
+   "note": "Right gripper closed at its start pose while the left arm was still on button 1; the left arm then returned and was at its start pose by 8.56 s."
+  },
+  {
+   "hold": 3,
+   "arm": "L",
+   "button": "button 2",
+   "button_color": "red",
+   "card_behind_that_button": "8",
+   "contact_point": "center of the button",
+   "gripper_shape": "closed fist, fingertips down",
+   "arm_back_at_start_pose_after_release": "yes",
+   "other_arm_during": "at its start pose",
+   "evidence": ["12_close_hold3_L.jpg", "13_release_hold2_R.jpg", "14_during_hold3_L.jpg", "15_during_hold3_L.jpg", "16_during_hold3_L.jpg", "17_during_hold3_L.jpg", "18_during_hold3_L.jpg", "19_during_hold3_L.jpg", "21_release_hold3_L.jpg", "22_during_hold4_R.jpg", "23_during_hold4_R.jpg"],
+   "note": "Left gripper closed at its start pose while the right arm was still on the blue button; the right arm was back at its start pose from 10.84 s, and the left arm alternated close and lifted views over button 2."
+  },
+  {
+   "hold": 4,
+   "arm": "R",
+   "button": "button 3 (rightmost)",
+   "button_color": "blue",
+   "card_behind_that_button": "none",
+   "contact_point": "center of the button",
+   "gripper_shape": "closed fist, fingertips down",
+   "arm_back_at_start_pose_after_release": "yes",
+   "other_arm_during": "moving",
+   "evidence": ["20_close_hold4_R.jpg", "21_release_hold3_L.jpg", "22_during_hold4_R.jpg", "23_during_hold4_R.jpg", "24_release_hold4_R.jpg", "25_settle.jpg", "26_after_hold4_R.jpg", "27_end.jpg"],
+   "note": "Right gripper closed at its start pose while the left arm was still on button 2; the left arm was back at its start pose by 17.32 s, and the right arm was back only at the end frame (18.88 s)."
+  }
+ ],
+ "order_of_buttons": "button 1, button 3, button 2, button 3",
+ "which_arm_pressed_which": "left arm: buttons 1 and 2; right arm: button 3 (twice)",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "The blue confirm button was pressed after button 1 and before button 2, then pressed again at the end, even though the card says pressing blue ends the task immediately; the episode visibly continued after the first blue press. Both cards show 8."
+}

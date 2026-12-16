@@ -1,0 +1,5054 @@
+{
+ "task": "make_kong",
+ "instruction": "Wait for the opponent to discard a tile, then declare a kong with the matching tiles.",
+ "n_episodes": 100,
+ "episodes_range": [
+  1400,
+  1499
+ ],
+ "definitions": {
+  "closure": "run of frames with gripper reading < 0.95",
+  "hold": "closure whose median reading < 0.775: closed on an object, or closed fully to push or press",
+  "flicker": "closure whose median reading >= 0.775 (rebound after release, hesitation)",
+  "oscillations": "per hold: most local maxima standing out by >= 0.02 rad in any of arm joints (1, 2, 3) (presses, taps)",
+  "first_arm": "arm of the first hold",
+  "arms_used": "arms with at least one hold",
+  "n_holds": "holds by both arms in the episode",
+  "n_holds_bin": "n_holds for stratified sampling, by value",
+  "holds_by_arm_sequence": "for each arm_sequence value, per hold position: the arm and quantiles over the episodes with that sequence",
+  "simultaneous_hold": "both arms inside a hold at the same frame",
+  "final_joint_max_dev_rad": "max over the 12 arm joints of |last frame - first frame|",
+  "final_grippers_open": "both readings >= 0.95 at the last frame",
+  "last_release_to_end_s": "end of the last hold to the last frame",
+  "holds_read_zero": "every hold's median reading is exactly 0.0",
+  "first_motion_s": "time of the first frame where any arm joint is more than 0.01 rad from its first-frame value",
+  "first_hold_start_s": "start of the first hold"
+ },
+ "summary": {
+  "categorical": {
+   "first_arm": {
+    "L": 77,
+    "R": 23
+   },
+   "arms_used": {
+    "LR": 100
+   },
+   "n_holds_bin": {
+    "3": 82,
+    "4": 18
+   },
+   "simultaneous_hold": {
+    "yes": 100
+   },
+   "n_holds": {
+    "3": 82,
+    "4": 18
+   },
+   "flickers": {
+    "0": 100
+   },
+   "final_grippers_open": {
+    "yes": 100
+   },
+   "holds_read_zero": {
+    "no": 100
+   }
+  },
+  "arm_sequence": {
+   "LLR": 59,
+   "RLR": 23,
+   "LRLR": 18
+  },
+  "holds_by_arm_sequence": {
+   "LLR": [
+    {
+     "arm": "L",
+     "start_s": {
+      "n": 59,
+      "median": 3.0399999618530273,
+      "p5": 3.0399999618530273,
+      "p95": 3.0399999618530273,
+      "min": 3.0399999618530273,
+      "max": 3.0799999237060547
+     },
+     "dur_s": {
+      "n": 59,
+      "median": 5.159999847412109,
+      "p5": 5.079999923706055,
+      "p95": 5.199999809265137,
+      "min": 5.079999923706055,
+      "max": 5.199999809265137
+     },
+     "reading_median": {
+      "n": 59,
+      "median": 0.0,
+      "p5": 0.0,
+      "p95": 0.06754495725035667,
+      "min": 0.0,
+      "max": 0.07211504131555557
+     },
+     "oscillations": {
+      "1": 6,
+      "2": 9,
+      "3": 44
+     }
+    },
+    {
+     "arm": "L",
+     "start_s": {
+      "n": 59,
+      "median": 9.079999923706055,
+      "p5": 9.039999961853027,
+      "p95": 9.239999771118164,
+      "min": 9.039999961853027,
+      "max": 9.279999732971191
+     },
+     "dur_s": {
+      "n": 59,
+      "median": 3.4800004959106445,
+      "p5": 3.440000534057617,
+      "p95": 3.520000457763672,
+      "min": 3.40000057220459,
+      "max": 3.520000457763672
+     },
+     "reading_median": {
+      "n": 59,
+      "median": 0.5736719965934753,
+      "p5": 0.5736103415489197,
+      "p95": 0.5737582921981812,
+      "min": 0.5733367800712585,
+      "max": 0.5739690661430359
+     },
+     "oscillations": {
+      "0": 59
+     }
+    },
+    {
+     "arm": "R",
+     "start_s": {
+      "n": 59,
+      "median": 11.960000038146973,
+      "p5": 11.920000076293945,
+      "p95": 12.119999885559082,
+      "min": 11.880000114440918,
+      "max": 12.119999885559082
+     },
+     "dur_s": {
+      "n": 59,
+      "median": 2.6000003814697266,
+      "p5": 2.6000003814697266,
+      "p95": 2.640000343322754,
+      "min": 2.6000003814697266,
+      "max": 3.6000003814697266
+     },
+     "reading_median": {
+      "n": 59,
+      "median": 0.27548161149024963,
+      "p5": 0.2753950715065002,
+      "p95": 0.2757254809141159,
+      "min": 0.275348037481308,
+      "max": 0.29015958309173584
+     },
+     "oscillations": {
+      "1": 59
+     }
+    }
+   ],
+   "RLR": [
+    {
+     "arm": "R",
+     "start_s": {
+      "n": 23,
+      "median": 3.0399999618530273,
+      "p5": 3.0399999618530273,
+      "p95": 3.0399999618530273,
+      "min": 3.0399999618530273,
+      "max": 3.0399999618530273
+     },
+     "dur_s": {
+      "n": 23,
+      "median": 5.039999961853027,
+      "p5": 5.039999961853027,
+      "p95": 5.079999923706055,
+      "min": 5.039999961853027,
+      "max": 5.079999923706055
+     },
+     "reading_median": {
+      "n": 23,
+      "median": 0.0,
+      "p5": 0.0,
+      "p95": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     },
+     "oscillations": {
+      "3": 23
+     }
+    },
+    {
+     "arm": "L",
+     "start_s": {
+      "n": 23,
+      "median": 9.239999771118164,
+      "p5": 9.239999771118164,
+      "p95": 9.279999732971191,
+      "min": 9.239999771118164,
+      "max": 9.279999732971191
+     },
+     "dur_s": {
+      "n": 23,
+      "median": 3.520000457763672,
+      "p5": 3.440000534057617,
+      "p95": 3.520000457763672,
+      "min": 3.440000534057617,
+      "max": 3.520000457763672
+     },
+     "reading_median": {
+      "n": 23,
+      "median": 0.5736454129219055,
+      "p5": 0.5735693216323853,
+      "p95": 0.5737511694431305,
+      "min": 0.5735284090042114,
+      "max": 0.5737752318382263
+     },
+     "oscillations": {
+      "0": 23
+     }
+    },
+    {
+     "arm": "R",
+     "start_s": {
+      "n": 23,
+      "median": 12.119999885559082,
+      "p5": 12.079999923706055,
+      "p95": 12.15999984741211,
+      "min": 12.079999923706055,
+      "max": 12.15999984741211
+     },
+     "dur_s": {
+      "n": 23,
+      "median": 2.640000343322754,
+      "p5": 2.6000003814697266,
+      "p95": 2.640000343322754,
+      "min": 2.6000003814697266,
+      "max": 2.640000343322754
+     },
+     "reading_median": {
+      "n": 23,
+      "median": 0.27548474073410034,
+      "p5": 0.27541369795799253,
+      "p95": 0.2756969541311264,
+      "min": 0.2754053473472595,
+      "max": 0.27570486068725586
+     },
+     "oscillations": {
+      "1": 23
+     }
+    }
+   ],
+   "LRLR": [
+    {
+     "arm": "L",
+     "start_s": {
+      "n": 18,
+      "median": 3.0799999237060547,
+      "p5": 3.0799999237060547,
+      "p95": 3.119999885559082,
+      "min": 3.0799999237060547,
+      "max": 3.119999885559082
+     },
+     "dur_s": {
+      "n": 18,
+      "median": 3.440000057220459,
+      "p5": 3.4000000953674316,
+      "p95": 3.440000057220459,
+      "min": 3.4000000953674316,
+      "max": 3.440000057220459
+     },
+     "reading_median": {
+      "n": 18,
+      "median": 0.0020807324908673763,
+      "p5": 0.0,
+      "p95": 0.02958780257031321,
+      "min": 0.0,
+      "max": 0.03190257027745247
+     },
+     "oscillations": {
+      "1": 3,
+      "2": 15
+     }
+    },
+    {
+     "arm": "R",
+     "start_s": {
+      "n": 18,
+      "median": 7.079999923706055,
+      "p5": 7.039999961853027,
+      "p95": 7.079999923706055,
+      "min": 7.039999961853027,
+      "max": 7.079999923706055
+     },
+     "dur_s": {
+      "n": 18,
+      "median": 1.359999656677246,
+      "p5": 1.359999656677246,
+      "p95": 1.3999996185302734,
+      "min": 1.359999656677246,
+      "max": 1.3999996185302734
+     },
+     "reading_median": {
+      "n": 18,
+      "median": 0.12900541722774506,
+      "p5": 0.12484394758939743,
+      "p95": 0.16105909273028374,
+      "min": 0.12484394758939743,
+      "max": 0.16229712963104248
+     },
+     "oscillations": {
+      "1": 18
+     }
+    },
+    {
+     "arm": "L",
+     "start_s": {
+      "n": 18,
+      "median": 9.640000343322754,
+      "p5": 9.640000343322754,
+      "p95": 9.646000337600707,
+      "min": 9.640000343322754,
+      "max": 9.680000305175781
+     },
+     "dur_s": {
+      "n": 18,
+      "median": 3.499999523162842,
+      "p5": 3.473999547958374,
+      "p95": 3.5199995040893555,
+      "min": 3.439999580383301,
+      "max": 3.5199995040893555
+     },
+     "reading_median": {
+      "n": 18,
+      "median": 0.5736619532108307,
+      "p5": 0.5736140578985214,
+      "p95": 0.5737632930278778,
+      "min": 0.5735883712768555,
+      "max": 0.57377028465271
+     },
+     "oscillations": {
+      "0": 18
+     }
+    },
+    {
+     "arm": "R",
+     "start_s": {
+      "n": 18,
+      "median": 12.520000457763672,
+      "p5": 12.479999542236328,
+      "p95": 12.5600004196167,
+      "min": 12.479999542236328,
+      "max": 12.5600004196167
+     },
+     "dur_s": {
+      "n": 18,
+      "median": 2.5999999046325684,
+      "p5": 2.59999942779541,
+      "p95": 2.640000343322754,
+      "min": 2.59999942779541,
+      "max": 2.640000343322754
+     },
+     "reading_median": {
+      "n": 18,
+      "median": 0.27546951174736023,
+      "p5": 0.275382336974144,
+      "p95": 0.2755769148468971,
+      "min": 0.2753698229789734,
+      "max": 0.275593101978302
+     },
+     "oscillations": {
+      "1": 18
+     }
+    }
+   ]
+  },
+  "continuous": {
+   "duration_s": {
+    "n": 100,
+    "median": 14.800000190734863,
+    "p5": 14.600000381469727,
+    "p95": 15.239999771118164,
+    "min": 14.600000381469727,
+    "max": 15.720000267028809
+   },
+   "hold_dur_s (pooled holds)": {
+    "n": 318,
+    "median": 3.4800004959106445,
+    "p5": 1.3999996185302734,
+    "p95": 5.159999847412109,
+    "min": 1.359999656677246,
+    "max": 5.199999809265137
+   },
+   "hold_oscillations (pooled holds)": {
+    "n": 318,
+    "median": 1.0,
+    "p5": 0.0,
+    "p95": 3.0,
+    "min": 0.0,
+    "max": 3.0
+   },
+   "hold_reading_median (pooled holds, holds_read_zero=no)": {
+    "n": 318,
+    "median": 0.27547119557857513,
+    "p5": 0.0,
+    "p95": 0.5737090289592743,
+    "min": 0.0,
+    "max": 0.5739690661430359
+   },
+   "last_release_to_end_s": {
+    "n": 100,
+    "median": 0.07999992370605469,
+    "p5": 0.039999961853027344,
+    "p95": 0.07999992370605469,
+    "min": 0.039999961853027344,
+    "max": 0.07999992370605469
+   },
+   "final_joint_max_dev_rad": {
+    "n": 100,
+    "median": 2.2497223615646362,
+    "p5": 2.2341212153434755,
+    "p95": 2.2827228784561155,
+    "min": 2.2208240032196045,
+    "max": 2.2919864654541016
+   },
+   "initial_joint_max_abs_rad": {
+    "n": 100,
+    "median": 1.9262503918315854e-12,
+    "p5": 1.9262503918315854e-12,
+    "p95": 1.9262503918315854e-12,
+    "min": 1.9262503918315854e-12,
+    "max": 1.9262503918315854e-12
+   },
+   "first_motion_s": {
+    "n": 100,
+    "median": 2.440000057220459,
+    "p5": 2.359999895095825,
+    "p95": 2.440000057220459,
+    "min": 2.359999895095825,
+    "max": 2.440000057220459
+   },
+   "simultaneous_hold_s": {
+    "n": 100,
+    "median": 0.6399993896484375,
+    "p5": 0.6399993896484375,
+    "p95": 0.6799993515014648,
+    "min": 0.6399993896484375,
+    "max": 0.6799993515014648
+   },
+   "first_hold_start_s": {
+    "n": 100,
+    "median": 3.0399999618530273,
+    "p5": 3.0399999618530273,
+    "p95": 3.081999921798706,
+    "min": 3.0399999618530273,
+    "max": 3.119999885559082
+   }
+  }
+ },
+ "view_sample": {
+  "n": 10,
+  "seed": 0,
+  "strata": [
+   "first_arm",
+   "arms_used",
+   "n_holds_bin",
+   "simultaneous_hold"
+  ],
+  "episodes": [
+   {
+    "episode": 1423,
+    "reason": "stratum: arms_used=LR, first_arm=L, n_holds_bin=4, simultaneous_hold=yes"
+   },
+   {
+    "episode": 1407,
+    "reason": "stratum: first_arm=R, n_holds_bin=3"
+   },
+   {
+    "episode": 1408,
+    "reason": "random fill"
+   },
+   {
+    "episode": 1411,
+    "reason": "random fill"
+   },
+   {
+    "episode": 1448,
+    "reason": "random fill"
+   },
+   {
+    "episode": 1413,
+    "reason": "random fill"
+   },
+   {
+    "episode": 1401,
+    "reason": "random fill"
+   },
+   {
+    "episode": 1491,
+    "reason": "random fill"
+   },
+   {
+    "episode": 1494,
+    "reason": "random fill"
+   },
+   {
+    "episode": 1454,
+    "reason": "random fill"
+   }
+  ]
+ },
+ "episodes": [
+  {
+   "episode": 1400,
+   "duration_s": 15.239999771118164,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0799999237060547,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.440000057220459,
+     "reading_median": 0.0,
+     "oscillations": 2
+    },
+    {
+     "arm": "R",
+     "start_s": 7.079999923706055,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.359999656677246,
+     "reading_median": 0.135247603058815,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.680000305175781,
+     "end_s": 13.199999809265137,
+     "dur_s": 3.5199995040893555,
+     "reading_median": 0.5736729502677917,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.5600004196167,
+     "end_s": 15.15999984741211,
+     "dur_s": 2.59999942779541,
+     "reading_median": 0.2754426598548889,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.282721996307373,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1401,
+   "duration_s": 14.760000228881836,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.05074086785316467,
+     "oscillations": 2
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.680000305175781,
+     "dur_s": 3.440000534057617,
+     "reading_median": 0.5739152431488037,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 14.680000305175781,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27545079588890076,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2531521320343018,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1402,
+   "duration_s": 14.760000228881836,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.05208027362823486,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5739690661430359,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 14.680000305175781,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2754613161087036,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2832417488098145,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1403,
+   "duration_s": 14.84000015258789,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.279999732971191,
+     "end_s": 12.760000228881836,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736640095710754,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.15999984741211,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2754760980606079,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.247338056564331,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1404,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.079999923706055,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736934542655945,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.960000038146973,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2754732668399811,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.274474859237671,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1405,
+   "duration_s": 15.239999771118164,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0799999237060547,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.440000057220459,
+     "reading_median": 0.0,
+     "oscillations": 2
+    },
+    {
+     "arm": "R",
+     "start_s": 7.039999961853027,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.3999996185302734,
+     "reading_median": 0.1373283416032791,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.640000343322754,
+     "end_s": 13.15999984741211,
+     "dur_s": 3.5199995040893555,
+     "reading_median": 0.5736446380615234,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.520000457763672,
+     "end_s": 15.15999984741211,
+     "dur_s": 2.6399993896484375,
+     "reading_median": 0.27549925446510315,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.2472870349884033,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1406,
+   "duration_s": 14.84000015258789,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.279999732971191,
+     "end_s": 12.760000228881836,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736258029937744,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.27570438385009766,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.242691993713379,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1407,
+   "duration_s": 14.84000015258789,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.760000228881836,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736481547355652,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.15999984741211,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2754053473472595,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.256479024887085,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1408,
+   "duration_s": 15.199999809265137,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.119999885559082,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.4000000953674316,
+     "reading_median": 0.0010403662454336882,
+     "oscillations": 2
+    },
+    {
+     "arm": "R",
+     "start_s": 7.079999923706055,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.359999656677246,
+     "reading_median": 0.12900541722774506,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.640000343322754,
+     "end_s": 13.119999885559082,
+     "dur_s": 3.479999542236328,
+     "reading_median": 0.5737066268920898,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.520000457763672,
+     "end_s": 15.119999885559082,
+     "dur_s": 2.59999942779541,
+     "reading_median": 0.2753698229789734,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.2616498470306396,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1409,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.039999961853027,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.573657751083374,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.960000038146973,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2754793167114258,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2485392093658447,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1410,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.239999771118164,
+     "dur_s": 5.199999809265137,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.079999923706055,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5733367800712585,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.960000038146973,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2753943204879761,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2554519176483154,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1411,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.06053265184164047,
+     "oscillations": 2
+    },
+    {
+     "arm": "L",
+     "start_s": 9.199999809265137,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736567378044128,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.720000267028809,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27546802163124084,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.268559455871582,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1412,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.079999923706055,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736724138259888,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.960000038146973,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2755524218082428,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2605302333831787,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1413,
+   "duration_s": 14.600000381469727,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.039999961853027,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736879706382751,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.920000076293945,
+     "end_s": 14.520000457763672,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27536386251449585,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2700071334838867,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1414,
+   "duration_s": 15.239999771118164,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0799999237060547,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.440000057220459,
+     "reading_median": 0.0020807324908673763,
+     "oscillations": 2
+    },
+    {
+     "arm": "R",
+     "start_s": 7.079999923706055,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.359999656677246,
+     "reading_median": 0.12484394758939743,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.640000343322754,
+     "end_s": 13.15999984741211,
+     "dur_s": 3.5199995040893555,
+     "reading_median": 0.5735883712768555,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.520000457763672,
+     "end_s": 15.15999984741211,
+     "dur_s": 2.6399993896484375,
+     "reading_median": 0.27545222640037537,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.2388274669647217,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1415,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.279999732971191,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.440000534057617,
+     "reading_median": 0.5737536549568176,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.720000267028809,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27562057971954346,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.245746612548828,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1416,
+   "duration_s": 14.600000381469727,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.039999961853027,
+     "end_s": 12.520000457763672,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5735935568809509,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.920000076293945,
+     "end_s": 14.520000457763672,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2754281759262085,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.271836519241333,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1417,
+   "duration_s": 14.760000228881836,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.06540517508983612,
+     "oscillations": 2
+    },
+    {
+     "arm": "L",
+     "start_s": 9.15999984741211,
+     "end_s": 12.680000305175781,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736420154571533,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 14.680000305175781,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2754102945327759,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2401156425476074,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1418,
+   "duration_s": 14.600000381469727,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.039999961853027,
+     "end_s": 12.520000457763672,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5738032460212708,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.880000114440918,
+     "end_s": 14.520000457763672,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.27551132440567017,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.237765312194824,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1419,
+   "duration_s": 14.760000228881836,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.680000305175781,
+     "dur_s": 3.440000534057617,
+     "reading_median": 0.5736963152885437,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 14.680000305175781,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2754655182361603,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2402288913726807,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1420,
+   "duration_s": 15.199999809265137,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0799999237060547,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.440000057220459,
+     "reading_median": 0.004161464981734753,
+     "oscillations": 1
+    },
+    {
+     "arm": "R",
+     "start_s": 7.039999961853027,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.3999996185302734,
+     "reading_median": 0.15980024635791779,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.640000343322754,
+     "end_s": 13.119999885559082,
+     "dur_s": 3.479999542236328,
+     "reading_median": 0.5737152099609375,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.479999542236328,
+     "end_s": 15.119999885559082,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.2754700481891632,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.2332377433776855,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1421,
+   "duration_s": 15.720000267028809,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.06230297312140465,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.199999809265137,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736483931541443,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 15.680000305175781,
+     "dur_s": 3.6000003814697266,
+     "reading_median": 0.29015958309173584,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2433862686157227,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.039999961853027344,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1422,
+   "duration_s": 15.15999984741211,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0799999237060547,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.440000057220459,
+     "reading_median": 0.0020807324908673763,
+     "oscillations": 2
+    },
+    {
+     "arm": "R",
+     "start_s": 7.039999961853027,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.3999996185302734,
+     "reading_median": 0.15875987708568573,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.640000343322754,
+     "end_s": 13.079999923706055,
+     "dur_s": 3.439999580383301,
+     "reading_median": 0.5736663341522217,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.479999542236328,
+     "end_s": 15.079999923706055,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.275593101978302,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.2467713356018066,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1423,
+   "duration_s": 15.199999809265137,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0799999237060547,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.440000057220459,
+     "reading_median": 0.004161464981734753,
+     "oscillations": 2
+    },
+    {
+     "arm": "R",
+     "start_s": 7.079999923706055,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.359999656677246,
+     "reading_median": 0.12484394758939743,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.640000343322754,
+     "end_s": 13.119999885559082,
+     "dur_s": 3.479999542236328,
+     "reading_median": 0.5737088322639465,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.520000457763672,
+     "end_s": 15.119999885559082,
+     "dur_s": 2.59999942779541,
+     "reading_median": 0.2755500376224518,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.2919864654541016,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1424,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736640691757202,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.720000267028809,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27547210454940796,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.2403485774993896,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1425,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.07211504131555557,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5737519264221191,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.720000267028809,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2754440903663635,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2752833366394043,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1426,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.04246439039707184,
+     "oscillations": 2
+    },
+    {
+     "arm": "L",
+     "start_s": 9.199999809265137,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.573634922504425,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.720000267028809,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27544617652893066,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2472431659698486,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1427,
+   "duration_s": 15.239999771118164,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0799999237060547,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.440000057220459,
+     "reading_median": 0.0020807324908673763,
+     "oscillations": 2
+    },
+    {
+     "arm": "R",
+     "start_s": 7.079999923706055,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.359999656677246,
+     "reading_median": 0.12484394758939743,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.640000343322754,
+     "end_s": 13.15999984741211,
+     "dur_s": 3.5199995040893555,
+     "reading_median": 0.57377028465271,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.5600004196167,
+     "end_s": 15.15999984741211,
+     "dur_s": 2.59999942779541,
+     "reading_median": 0.27544137835502625,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.265291690826416,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1428,
+   "duration_s": 15.199999809265137,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0799999237060547,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.440000057220459,
+     "reading_median": 0.0020807324908673763,
+     "oscillations": 2
+    },
+    {
+     "arm": "R",
+     "start_s": 7.079999923706055,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.359999656677246,
+     "reading_median": 0.12484394758939743,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.640000343322754,
+     "end_s": 13.119999885559082,
+     "dur_s": 3.479999542236328,
+     "reading_median": 0.5736185908317566,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.520000457763672,
+     "end_s": 15.119999885559082,
+     "dur_s": 2.59999942779541,
+     "reading_median": 0.27542781829833984,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.2441699504852295,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1429,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.06741694360971451,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.199999809265137,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736522078514099,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.720000267028809,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27576810121536255,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2463796138763428,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1430,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.04938414692878723,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.199999809265137,
+     "end_s": 12.600000381469727,
+     "dur_s": 3.40000057220459,
+     "reading_median": 0.5737242698669434,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.960000038146973,
+     "end_s": 14.600000381469727,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.2756613790988922,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.256866216659546,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.039999961853027344,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1431,
+   "duration_s": 14.600000381469727,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.039999961853027,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736504197120667,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.920000076293945,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.2757207453250885,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2332983016967773,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.039999961853027344,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1432,
+   "duration_s": 14.84000015258789,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.760000228881836,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.573642373085022,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.15999984741211,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27547702193260193,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.2715845108032227,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1433,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.079999923706055,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736479759216309,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.960000038146973,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27567625045776367,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2255330085754395,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1434,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.239999771118164,
+     "dur_s": 5.199999809265137,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.079999923706055,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.573753297328949,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.960000038146973,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2754881680011749,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2483584880828857,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1435,
+   "duration_s": 15.199999809265137,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.119999885559082,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.4000000953674316,
+     "reading_median": 0.029179314151406288,
+     "oscillations": 1
+    },
+    {
+     "arm": "R",
+     "start_s": 7.039999961853027,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.3999996185302734,
+     "reading_median": 0.14773200452327728,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.640000343322754,
+     "end_s": 13.15999984741211,
+     "dur_s": 3.5199995040893555,
+     "reading_median": 0.573651909828186,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.520000457763672,
+     "end_s": 15.15999984741211,
+     "dur_s": 2.6399993896484375,
+     "reading_median": 0.27546897530555725,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.23606014251709,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.039999961853027344,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1436,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736930966377258,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.27553555369377136,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.2460720539093018,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.039999961853027344,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1437,
+   "duration_s": 14.600000381469727,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.079999923706055,
+     "end_s": 12.520000457763672,
+     "dur_s": 3.440000534057617,
+     "reading_median": 0.5736932158470154,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.880000114440918,
+     "end_s": 14.520000457763672,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.2754268944263458,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2520647048950195,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1438,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.06553526967763901,
+     "oscillations": 2
+    },
+    {
+     "arm": "L",
+     "start_s": 9.199999809265137,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736613869667053,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.720000267028809,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27551037073135376,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.240196704864502,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1439,
+   "duration_s": 14.84000015258789,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.760000228881836,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5735284090042114,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.2754448652267456,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.237771511077881,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1440,
+   "duration_s": 14.760000228881836,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.055266331881284714,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.199999809265137,
+     "end_s": 12.680000305175781,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.573668897151947,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 14.680000305175781,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27560800313949585,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2739884853363037,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1441,
+   "duration_s": 14.760000228881836,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.056955501437187195,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.199999809265137,
+     "end_s": 12.680000305175781,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5737406015396118,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.039999961853027,
+     "end_s": 14.680000305175781,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.2754603326320648,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.235567331314087,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1442,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.06117194890975952,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736738443374634,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.720000267028809,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2757737636566162,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2827396392822266,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1443,
+   "duration_s": 14.84000015258789,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.279999732971191,
+     "end_s": 12.800000190734863,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736357569694519,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.15999984741211,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27548474073410034,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.2395358085632324,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1444,
+   "duration_s": 14.84000015258789,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.760000228881836,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736340880393982,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.15999984741211,
+     "end_s": 14.800000190734863,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.2756243944168091,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.240617275238037,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.039999961853027344,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1445,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.039999961853027,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736663937568665,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.920000076293945,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.27548161149024963,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2660372257232666,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1446,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.039999961853027,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736095905303955,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.960000038146973,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2755809426307678,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.24926495552063,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1447,
+   "duration_s": 15.15999984741211,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0799999237060547,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.440000057220459,
+     "reading_median": 0.0,
+     "oscillations": 2
+    },
+    {
+     "arm": "R",
+     "start_s": 7.039999961853027,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.3999996185302734,
+     "reading_median": 0.16084061563014984,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.640000343322754,
+     "end_s": 13.119999885559082,
+     "dur_s": 3.479999542236328,
+     "reading_median": 0.5737585425376892,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.479999542236328,
+     "end_s": 15.119999885559082,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.27557405829429626,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.239318609237671,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.039999961853027344,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1448,
+   "duration_s": 15.239999771118164,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0799999237060547,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.440000057220459,
+     "reading_median": 0.0,
+     "oscillations": 2
+    },
+    {
+     "arm": "R",
+     "start_s": 7.079999923706055,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.359999656677246,
+     "reading_median": 0.16229712963104248,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.640000343322754,
+     "end_s": 13.15999984741211,
+     "dur_s": 3.5199995040893555,
+     "reading_median": 0.5736461877822876,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.520000457763672,
+     "end_s": 15.15999984741211,
+     "dur_s": 2.6399993896484375,
+     "reading_median": 0.2754904329776764,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.282109260559082,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1449,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.079999923706055,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736719965934753,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.960000038146973,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27548372745513916,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.273070812225342,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1450,
+   "duration_s": 14.84000015258789,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.760000228881836,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736572742462158,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.27553582191467285,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.2446327209472656,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1451,
+   "duration_s": 14.760000228881836,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.06740026921033859,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.199999809265137,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736758708953857,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 14.680000305175781,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27539515495300293,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2890074253082275,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1452,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.079999923706055,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736973285675049,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.920000076293945,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.2753966748714447,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.252255916595459,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1453,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0799999237060547,
+     "end_s": 8.15999984741211,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.0693041980266571,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736653208732605,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.720000267028809,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2755904197692871,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.264835834503174,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1454,
+   "duration_s": 14.600000381469727,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.039999961853027,
+     "end_s": 12.520000457763672,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736746191978455,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.920000076293945,
+     "end_s": 14.520000457763672,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.275539755821228,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2651498317718506,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1455,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.279999732971191,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.440000534057617,
+     "reading_median": 0.5737752318382263,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 14.720000267028809,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.2754613161087036,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.2450244426727295,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1456,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.279999732971191,
+     "end_s": 12.760000228881836,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736454129219055,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.2755226790904999,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.2463197708129883,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.039999961853027344,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1457,
+   "duration_s": 15.199999809265137,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0799999237060547,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.440000057220459,
+     "reading_median": 0.0020807324908673763,
+     "oscillations": 2
+    },
+    {
+     "arm": "R",
+     "start_s": 7.079999923706055,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.359999656677246,
+     "reading_median": 0.12484394758939743,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.640000343322754,
+     "end_s": 13.119999885559082,
+     "dur_s": 3.479999542236328,
+     "reading_median": 0.5736575722694397,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.520000457763672,
+     "end_s": 15.119999885559082,
+     "dur_s": 2.59999942779541,
+     "reading_median": 0.27543169260025024,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.2360169887542725,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1458,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.020360242575407028,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736485719680786,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.720000267028809,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27540290355682373,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2345690727233887,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1459,
+   "duration_s": 14.760000228881836,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.680000305175781,
+     "dur_s": 3.440000534057617,
+     "reading_median": 0.5735647678375244,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 14.680000305175781,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2756069302558899,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.237421989440918,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1460,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.039999961853027,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5737101435661316,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.920000076293945,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.2756102383136749,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2510929107666016,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1461,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.039999961853027,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736774802207947,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.960000038146973,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27547943592071533,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.249331474304199,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1462,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.760000228881836,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736450552940369,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.2755833566188812,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.2488081455230713,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.039999961853027344,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1463,
+   "duration_s": 14.720000267028809,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.06451276689767838,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.199999809265137,
+     "end_s": 12.640000343322754,
+     "dur_s": 3.440000534057617,
+     "reading_median": 0.5737004280090332,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.039999961853027,
+     "end_s": 14.640000343322754,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2754875123500824,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.243006706237793,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1464,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.039999961853027,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736833810806274,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.960000038146973,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2755083441734314,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2761642932891846,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1465,
+   "duration_s": 15.199999809265137,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0799999237060547,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.440000057220459,
+     "reading_median": 0.0020807324908673763,
+     "oscillations": 2
+    },
+    {
+     "arm": "R",
+     "start_s": 7.079999923706055,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.359999656677246,
+     "reading_median": 0.12900541722774506,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.640000343322754,
+     "end_s": 13.119999885559082,
+     "dur_s": 3.479999542236328,
+     "reading_median": 0.5736326575279236,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.520000457763672,
+     "end_s": 15.119999885559082,
+     "dur_s": 2.59999942779541,
+     "reading_median": 0.2754485011100769,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.26104474067688,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1466,
+   "duration_s": 14.760000228881836,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.030531302094459534,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.680000305175781,
+     "dur_s": 3.440000534057617,
+     "reading_median": 0.5736448764801025,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 14.680000305175781,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2755265235900879,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.247696876525879,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1467,
+   "duration_s": 14.600000381469727,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.079999923706055,
+     "end_s": 12.520000457763672,
+     "dur_s": 3.440000534057617,
+     "reading_median": 0.5736585855484009,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.920000076293945,
+     "end_s": 14.520000457763672,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27570363879203796,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.268829822540283,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1468,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.079999923706055,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736104249954224,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.960000038146973,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27543365955352783,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.243534564971924,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1469,
+   "duration_s": 15.239999771118164,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.119999885559082,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.4000000953674316,
+     "reading_median": 0.0020807324908673763,
+     "oscillations": 2
+    },
+    {
+     "arm": "R",
+     "start_s": 7.079999923706055,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.359999656677246,
+     "reading_median": 0.12692467868328094,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.640000343322754,
+     "end_s": 13.15999984741211,
+     "dur_s": 3.5199995040893555,
+     "reading_median": 0.573762059211731,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.520000457763672,
+     "end_s": 15.15999984741211,
+     "dur_s": 2.6399993896484375,
+     "reading_median": 0.2753845453262329,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.2376694679260254,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1470,
+   "duration_s": 14.600000381469727,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.239999771118164,
+     "dur_s": 5.199999809265137,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.079999923706055,
+     "end_s": 12.520000457763672,
+     "dur_s": 3.440000534057617,
+     "reading_median": 0.5736401677131653,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.920000076293945,
+     "end_s": 14.520000457763672,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.275488018989563,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2501132488250732,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1471,
+   "duration_s": 14.600000381469727,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.039999961853027,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736900568008423,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.920000076293945,
+     "end_s": 14.520000457763672,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2755188047885895,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2524588108062744,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1472,
+   "duration_s": 14.760000228881836,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.031098591163754463,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.199999809265137,
+     "end_s": 12.680000305175781,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736194849014282,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 14.680000305175781,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2754494547843933,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.233534812927246,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1473,
+   "duration_s": 15.199999809265137,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.119999885559082,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.4000000953674316,
+     "reading_median": 0.0020807324908673763,
+     "oscillations": 2
+    },
+    {
+     "arm": "R",
+     "start_s": 7.079999923706055,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.359999656677246,
+     "reading_median": 0.12692467868328094,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.640000343322754,
+     "end_s": 13.119999885559082,
+     "dur_s": 3.479999542236328,
+     "reading_median": 0.5736503005027771,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.520000457763672,
+     "end_s": 15.119999885559082,
+     "dur_s": 2.59999942779541,
+     "reading_median": 0.27547961473464966,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.265169382095337,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1474,
+   "duration_s": 14.84000015258789,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.760000228881836,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736544728279114,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.15999984741211,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2755887806415558,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.2512476444244385,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1475,
+   "duration_s": 14.760000228881836,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.06010003387928009,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.199999809265137,
+     "end_s": 12.680000305175781,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736474990844727,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 14.680000305175781,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2754550576210022,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2720673084259033,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1476,
+   "duration_s": 14.760000228881836,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.06869708001613617,
+     "oscillations": 2
+    },
+    {
+     "arm": "L",
+     "start_s": 9.199999809265137,
+     "end_s": 12.680000305175781,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736868381500244,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 14.680000305175781,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27559271454811096,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2460885047912598,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1477,
+   "duration_s": 14.84000015258789,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.045936018228530884,
+     "oscillations": 2
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.760000228881836,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5737140774726868,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.27554962038993835,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.257248878479004,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1478,
+   "duration_s": 14.600000381469727,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.039999961853027,
+     "end_s": 12.520000457763672,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736414194107056,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.920000076293945,
+     "end_s": 14.520000457763672,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27548497915267944,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2644357681274414,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1479,
+   "duration_s": 14.84000015258789,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.760000228881836,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736103057861328,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.27544981241226196,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.271484136581421,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1480,
+   "duration_s": 14.84000015258789,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.760000228881836,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736382007598877,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.15999984741211,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2754102349281311,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.2606287002563477,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1481,
+   "duration_s": 14.760000228881836,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736407041549683,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 14.720000267028809,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.27545952796936035,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.239377021789551,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.039999961853027344,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1482,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.239999771118164,
+     "dur_s": 5.199999809265137,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.079999923706055,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736702084541321,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.920000076293945,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.2756204307079315,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2616283893585205,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1483,
+   "duration_s": 14.760000228881836,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.06740633398294449,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.199999809265137,
+     "end_s": 12.680000305175781,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736579895019531,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 14.680000305175781,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27543169260025024,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2358903884887695,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1484,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736886262893677,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 14.720000267028809,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.2754702866077423,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2691667079925537,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1485,
+   "duration_s": 14.84000015258789,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0799999237060547,
+     "end_s": 8.15999984741211,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.005341155454516411,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.279999732971191,
+     "end_s": 12.760000228881836,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.57362300157547,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.2754647731781006,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.245108127593994,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1486,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.079999923706055,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736388564109802,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.960000038146973,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27547571063041687,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.273900270462036,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1487,
+   "duration_s": 14.760000228881836,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.06444236636161804,
+     "oscillations": 2
+    },
+    {
+     "arm": "L",
+     "start_s": 9.199999809265137,
+     "end_s": 12.680000305175781,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736809968948364,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 14.680000305175781,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27552950382232666,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2640364170074463,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1488,
+   "duration_s": 14.84000015258789,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.760000228881836,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736724138259888,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.27570486068725586,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.2208240032196045,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1489,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.039999961853027,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736754536628723,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.920000076293945,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.275348037481308,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2624850273132324,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1490,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.199999809265137,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736772418022156,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.079999923706055,
+     "end_s": 14.720000267028809,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.2754303216934204,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2467546463012695,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1491,
+   "duration_s": 14.600000381469727,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.079999923706055,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736849308013916,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.920000076293945,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.27549636363983154,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2661492824554443,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.039999961853027344,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1492,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5737287998199463,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.720000267028809,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.27545443177223206,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.2750017642974854,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1493,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.239999771118164,
+     "dur_s": 5.199999809265137,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.079999923706055,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.573686957359314,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.960000038146973,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2754210829734802,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2706525325775146,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1494,
+   "duration_s": 15.199999809265137,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0799999237060547,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.440000057220459,
+     "reading_median": 0.0,
+     "oscillations": 2
+    },
+    {
+     "arm": "R",
+     "start_s": 7.079999923706055,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.359999656677246,
+     "reading_median": 0.12484394758939743,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.640000343322754,
+     "end_s": 13.15999984741211,
+     "dur_s": 3.5199995040893555,
+     "reading_median": 0.573697566986084,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.520000457763672,
+     "end_s": 15.15999984741211,
+     "dur_s": 2.6399993896484375,
+     "reading_median": 0.27556267380714417,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.251035690307617,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.039999961853027344,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1495,
+   "duration_s": 14.800000190734863,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.720000267028809,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736647248268127,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.720000267028809,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.2754759192466736,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.261045217514038,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1496,
+   "duration_s": 14.84000015258789,
+   "holds": [
+    {
+     "arm": "R",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.079999923706055,
+     "dur_s": 5.039999961853027,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.760000228881836,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736419558525085,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.27563008666038513,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "RLR",
+   "first_arm": "R",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.359999895095825,
+   "final_joint_max_dev_rad": 2.23415207862854,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1497,
+   "duration_s": 14.84000015258789,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.119999885559082,
+     "dur_s": 5.079999923706055,
+     "reading_median": 0.05024558678269386,
+     "oscillations": 2
+    },
+    {
+     "arm": "L",
+     "start_s": 9.239999771118164,
+     "end_s": 12.760000228881836,
+     "dur_s": 3.520000457763672,
+     "reading_median": 0.5736377239227295,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.119999885559082,
+     "end_s": 14.760000228881836,
+     "dur_s": 2.640000343322754,
+     "reading_median": 0.27547991275787354,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.2441279888153076,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  },
+  {
+   "episode": 1498,
+   "duration_s": 15.199999809265137,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.119999885559082,
+     "end_s": 6.519999980926514,
+     "dur_s": 3.4000000953674316,
+     "reading_median": 0.03190257027745247,
+     "oscillations": 1
+    },
+    {
+     "arm": "R",
+     "start_s": 7.039999961853027,
+     "end_s": 8.4399995803833,
+     "dur_s": 1.3999996185302734,
+     "reading_median": 0.14773200452327728,
+     "oscillations": 1
+    },
+    {
+     "arm": "L",
+     "start_s": 9.640000343322754,
+     "end_s": 13.15999984741211,
+     "dur_s": 3.5199995040893555,
+     "reading_median": 0.5736443996429443,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 12.520000457763672,
+     "end_s": 15.119999885559082,
+     "dur_s": 2.59999942779541,
+     "reading_median": 0.27548062801361084,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LRLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 4,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6799993515014648,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.4000000953674316,
+   "final_joint_max_dev_rad": 2.285979747772217,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "4"
+  },
+  {
+   "episode": 1499,
+   "duration_s": 14.640000343322754,
+   "holds": [
+    {
+     "arm": "L",
+     "start_s": 3.0399999618530273,
+     "end_s": 8.199999809265137,
+     "dur_s": 5.159999847412109,
+     "reading_median": 0.0,
+     "oscillations": 3
+    },
+    {
+     "arm": "L",
+     "start_s": 9.079999923706055,
+     "end_s": 12.5600004196167,
+     "dur_s": 3.4800004959106445,
+     "reading_median": 0.5736580491065979,
+     "oscillations": 0
+    },
+    {
+     "arm": "R",
+     "start_s": 11.960000038146973,
+     "end_s": 14.5600004196167,
+     "dur_s": 2.6000003814697266,
+     "reading_median": 0.275524377822876,
+     "oscillations": 1
+    }
+   ],
+   "arm_sequence": "LLR",
+   "first_arm": "L",
+   "arms_used": "LR",
+   "n_holds": 3,
+   "flickers": 0,
+   "simultaneous_hold": "yes",
+   "simultaneous_hold_s": 0.6399993896484375,
+   "initial_joint_max_abs_rad": 1.9262503918315854e-12,
+   "first_motion_s": 2.440000057220459,
+   "final_joint_max_dev_rad": 2.243054151535034,
+   "final_grippers_open": "yes",
+   "last_release_to_end_s": 0.07999992370605469,
+   "holds_read_zero": "no",
+   "n_holds_bin": "3"
+  }
+ ]
+}

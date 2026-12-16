@@ -18,6 +18,7 @@ import types
 from robo.client import Robo
 
 REPO = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+TOOLS_BASE = os.path.realpath(os.environ.get("HPP_OVERLAY") or REPO)
 SYSTEM_READ = ("/dev/null", "/dev/urandom", "/proc/self", "/proc/cpuinfo", "/sys/devices/system/cpu",
                "/etc/localtime", "/usr/share/zoneinfo")
 WRITE_FLAGS = os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_APPEND | os.O_TRUNC
@@ -46,8 +47,9 @@ def install_guard(work, robo_url):
     reads = [sys.prefix, sys.base_prefix, sys.exec_prefix, sys.base_exec_prefix, *site.getsitepackages(),
              *(p for p in sys.path if p and isinstance(p, str)), *filter(None, [sys.pycache_prefix]), work, *SYSTEM_READ]
     reads = [r for r in map(os.path.realpath, reads) if r != os.sep and not in_repo(r)]
+    reads = [r for r in reads if r != TOOLS_BASE]
     task = os.environ.get("HPP_TASK", "")
-    tool_dir = os.path.join(REPO, "tools")
+    tool_dir = os.path.join(TOOLS_BASE, "tools")
     tool_roots = [os.path.join(tool_dir, "common")]
     if task.isidentifier() and not keyword.iskeyword(task):
         tool_roots.append(os.path.join(tool_dir, task))
@@ -224,7 +226,7 @@ def read_all(conn):
 def load_tools(task):
     found = {}
     for pkg in ("common", task):
-        folder = os.path.join(REPO, "tools", pkg)
+        folder = os.path.join(TOOLS_BASE, "tools", pkg)
         if not pkg.isidentifier() or keyword.iskeyword(pkg) or not os.path.isdir(folder):
             continue
         for stem in sorted(f[:-3] for f in os.listdir(folder) if f.endswith(".py")):
@@ -259,6 +261,8 @@ def main():
         sys.exit(2)
     path = sys.argv[1]
     work = os.getcwd()
+    if TOOLS_BASE != REPO:
+        sys.path.insert(0, TOOLS_BASE)
     robo = Robo()
     env = {"__name__": "__main__", "robo": robo}
     with contextlib.suppress(FileNotFoundError):

@@ -1,0 +1,42 @@
+{
+ "episode": 2691,
+ "pad_visible_at_start": "no",
+ "T_vs_pad_at_start": "pad hidden under the left gripper at start (seen later at far left of table, stem toward robot); T is right of center, far to the pad's right at similar depth, stem pointing to robot's right, needs about 90 deg clockwise",
+ "rotation_needed_at_start": "large",
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "R",
+   "gripper_shape": "closed fist",
+   "contact_on_T": "end of the stem",
+   "push_directions": ["to robot's left", "toward robot"],
+   "turned_T": "counterclockwise seen from above",
+   "position_vs_pad_after": "closer",
+   "angle_vs_pad_after": "farther",
+   "other_arm_in_contact": "no",
+   "evidence": ["00_start.jpg", "01_close_hold1_R.jpg", "02_during_hold1_R.jpg", "03_during_hold1_R.jpg", "04_during_hold1_R.jpg", "05_close_hold2_L.jpg", "06_release_hold1_R.jpg"],
+   "note": "Fist pushed the stem end so the T slid about halfway toward the pad but turned about 35 deg the wrong way (stem from right to up-right)."
+  },
+  {
+   "hold": 2,
+   "arm": "L",
+   "gripper_shape": "closed fist",
+   "contact_on_T": "side of the crossbar",
+   "push_directions": ["to robot's left"],
+   "turned_T": "counterclockwise seen from above",
+   "position_vs_pad_after": "closer",
+   "angle_vs_pad_after": "closer",
+   "other_arm_in_contact": "no",
+   "evidence": ["05_close_hold2_L.jpg", "07_during_hold2_L.jpg", "08_during_hold2_L.jpg", "09_during_hold2_L.jpg", "10_during_hold2_L.jpg", "11_during_hold2_L.jpg", "12_during_hold2_L.jpg", "13_during_hold2_L.jpg", "14_during_hold2_L.jpg", "15_during_hold2_L.jpg", "16_release_hold2_L.jpg"],
+   "note": "Fist on the back of the crossbar swept the T left onto the pad (arriving upside-down, stem away from robot), then the fist moved to the stem end and turned it in place until the stem pointed toward the robot like the pad."
+  }
+ ],
+ "order": "slide with an unintended turn, then correct",
+ "T_ever_lifted": "no",
+ "last_clear_view_of_result": "16_release_hold2_L.jpg",
+ "offset_in_that_view": "small offset",
+ "end_view_blocked_by_arm": "yes",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "The T was turned the long way (about 270 deg counterclockwise in total, passing upside-down over the pad) instead of about 90 deg clockwise. At settle/end the left gripper is back home exactly over the pad, so the final T pose is hidden in every camera."
+}

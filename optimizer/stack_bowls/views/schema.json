@@ -1,0 +1,29 @@
+{
+ "episode": 0,
+ "bowls": [{"id": "B1", "look": "<color / pattern, a few words>", "side": "left|center|right"}],
+ "bowls_differ_in_size_or_shape": "yes|no|unclear",
+ "attempts": [
+  {
+   "attempt": 1,
+   "arm": "L|R (copy from the label)",
+   "bowl": "B1|B2|B3|none|unclear",
+   "bowl_side_at_grasp": "left|center|right|unclear",
+   "grip": "rim, one finger inside and one outside|wall pinched from outside|other|unclear",
+   "gripper_pointing": "down|tilted|sideways|unclear",
+   "purpose": "place onto another bowl|move on table|redo after failed placement|nothing lifted|other|unclear",
+   "released_into": "B1|B2|B3|table|unclear",
+   "release_contact": "resting on or in the target when fingers opened|dropped from a visible height|unclear",
+   "after_release_nested": "yes|no|n/a|unclear",
+   "after_release_upright": "yes|no|unclear",
+   "evidence": ["<file names you relied on>"],
+   "note": "<at most one sentence, or empty>"
+  }
+ ],
+ "base_bowl": "B1|B2|B3|unclear",
+ "base_bowl_moved_before_stacking": "yes|no|unclear",
+ "base_bowl_position_at_start": "leftmost|middle|rightmost|unclear",
+ "end_three_stacked_all_upright": "yes|no|unclear",
+ "end_grippers_open": "yes|no|unclear",
+ "end_arms_back_like_start": "yes|no|unclear",
+ "unusual": "<at most two sentences, or empty>"
+}

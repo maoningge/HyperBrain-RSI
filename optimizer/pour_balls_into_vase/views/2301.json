@@ -1,0 +1,45 @@
+{
+ "episode": 2301,
+ "cup_side_at_start": "center",
+ "vase_side_at_start": "right",
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "object": "cup",
+   "cup_state_at_close": "upright on the table",
+   "grip": "cup rim",
+   "actions": ["pick up the cup", "hand the cup to the other arm"],
+   "cup_position_when_pouring": "n/a",
+   "pour_tilt_direction": "n/a",
+   "handover_where": "just left of the vase at about the vase's depth, cup lifted clearly above the table (exact height unclear), held on its side",
+   "release_where": "cup in the other gripper",
+   "cup_put_down_where": "n/a",
+   "evidence": ["00_start.jpg", "01_close_hold1_L.jpg", "02_during_hold1_L.jpg", "03_during_hold1_L.jpg", "04_during_hold1_L.jpg", "06_during_hold1_L.jpg", "07_close_hold2_R.jpg", "08_release_hold1_L.jpg"],
+   "note": "Left gripper took the rim with one finger inside the cup and turned the cup on its side (mouth toward its own wrist, bottom toward the vase) while the balls stayed inside."
+  },
+  {
+   "hold": 2,
+   "arm": "R",
+   "object": "cup",
+   "cup_state_at_close": "in the other gripper",
+   "grip": "cup bottom",
+   "actions": ["take the cup from the other arm", "pour", "put the cup down"],
+   "cup_position_when_pouring": "to the vase's right",
+   "pour_tilt_direction": "toward robot left",
+   "handover_where": "just left of the vase at about the vase's depth, cup lifted clearly above the table (exact height unclear), held on its side",
+   "release_where": "cup on the table upright",
+   "cup_put_down_where": "right of the vase, about a cup-width away, at roughly the same depth",
+   "evidence": ["07_close_hold2_R.jpg", "08_release_hold1_L.jpg", "10_during_hold2_R.jpg", "11_during_hold2_R.jpg", "12_during_hold2_R.jpg", "13_during_hold2_R.jpg", "14_during_hold2_R.jpg", "15_release_hold2_R.jpg", "16_settle.jpg", "17_after_hold2_R.jpg"],
+   "note": "Right gripper clamped the lower wall at the cup's bottom end (mouth pointing away from the wrist), righted the cup, and balls are seen leaving the rim toward the vase in 12."
+  }
+ ],
+ "handover": "yes",
+ "first_frame_cup_seen_empty": "13_during_hold2_R.jpg",
+ "balls_left_in_cup_at_end": "none",
+ "balls_seen_outside_vase_at_end": "none seen",
+ "cup_upright_at_end": "yes",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "The left arm only lifted the cup and turned it on its side for a mid-air handover; the right arm, holding it by the bottom end, did the whole pour from the vase's right."
+}

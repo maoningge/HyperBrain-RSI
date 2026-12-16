@@ -1,0 +1,60 @@
+{
+ "episode": 2691,
+ "T_vs_pad_at_start": "Pad not visible at start (hidden under the left gripper's rest pose); later frames put it on the far left near the robot, so the T (right of center, crossbar near-vertical, stem pointing right) must slide far left; final T orientation looks similar to start, but pad orientation is not seen at start",
+ "rotation_needed_at_start": "unclear",
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "R",
+   "gripper_shape": "closed fist",
+   "contact_on_T": "end of the stem",
+   "motion": "slide and turn",
+   "push_direction": "to robot's left",
+   "T_closer_to_pad_pose_after": "yes",
+   "other_arm_in_contact_at_mid": "no",
+   "evidence": ["00_start.jpg", "01_close_hold1_R.jpg", "02_mid_hold1_R.jpg", "03_release_hold1_R.jpg", "04_after_hold1_R.jpg"],
+   "note": "Right fist pushed on the stem's end face; the T slid roughly 170 px left (and somewhat toward the robot) and turned about 30 degrees counter-clockwise in the head view, so position got much closer but orientation moved away from the orientation seen at release of hold 2."
+  },
+  {
+   "hold": 2,
+   "arm": "L",
+   "gripper_shape": "closed fist",
+   "contact_on_T": "unclear",
+   "motion": "slide and turn",
+   "push_direction": "to robot's left",
+   "T_closer_to_pad_pose_after": "yes",
+   "other_arm_in_contact_at_mid": "no",
+   "evidence": ["04_after_hold1_R.jpg", "05_close_hold2_L.jpg", "06_mid_hold2_L.jpg", "07_release_hold2_L.jpg", "08_after_hold2_L.jpg"],
+   "note": "By 06 the T had slid left onto the pad but was offset and rotated (gray pad visible around it in head and left-wrist views); by 07 it had turned about 25 degrees and covered the pad except a small gray corner, while the fist sat over the middle of the T so the pushed face cannot be told."
+  }
+ ],
+ "order": "slide then turn",
+ "T_ever_lifted": "no",
+ "end_T_on_pad_aligned": "unclear",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "Hold 2 (L) closed at 5.12 s before hold 1 (R) released at 5.2 s, but the right arm had already pulled back, so both arms never touched the T at once. At the end the left arm rests exactly over the pad, so the T and pad are fully hidden in the head view.",
+ "questionnaire_feedback": {
+  "hard_to_answer": [
+   "T_vs_pad_at_start / rotation_needed_at_start: the pad lies under the left gripper's rest pose, so it is hidden in 00-05; its position and orientation only show partially in 06 and 07, and the start relation had to be inferred from later frames.",
+   "end_T_on_pad_aligned: in 08 and 09 the left arm is back at rest directly over the pad, hiding the T in the head view, and the wrist cameras look forward at the far table; the last usable view is 07 (release), where only a small gray corner of the pad shows next to the T.",
+   "holds[0].T_closer_to_pad_pose_after: the 'after' frame 04 (5.8 s) falls inside hold 2 with the left fist already on the T, so it does not show the result of hold 1 alone; 03 was used instead.",
+   "holds[1].T_closer_to_pad_pose_after: the 'after' frame 08 shows nothing (T occluded by the arm at rest); 07 was used instead.",
+   "holds[1].contact_on_T: the head view is occluded by the left gripper body and the left-wrist view looks steeply down at close range, so which face of the T the fist pushes cannot be resolved.",
+   "T_ever_lifted: only 10 keyframes; lifting between frames cannot be ruled out, answered from the T always lying flat when visible and the gripper being a closed fist."
+  ],
+  "options_that_did_not_fit": [
+   "holds[0].push_direction: the T moved mainly to the robot's left but also clearly toward the robot (a diagonal); only one direction can be chosen.",
+   "holds[0].T_closer_to_pad_pose_after: position got much closer while orientation turned about 30 degrees away from the final orientation; 'pose' merges position and orientation into one yes/no.",
+   "order: hold 1 slid and turned at once (the turn looks like a side effect of pushing the stem end), then hold 2 slid and finally turned back; 'slide then turn' was picked for the overall pattern, but no option describes an incidental turn followed by a correcting turn."
+  ],
+  "missing_questions": [
+   "Pad location and orientation as their own question (side, distance from T, and whether the pad is visible at all or covered by an arm).",
+   "Whether holds overlap in time and whether both arms touch the T at the same moment (hold 2 closed before hold 1 released here).",
+   "Whether the fist presses down on top of the T or pushes against a side face (in 06 the fist sits over the T rather than beside it).",
+   "How far the T slid and how many degrees it turned in each hold, to tell a coarse transport push from a fine alignment push.",
+   "The remaining error at the last frame where the T is visible (offset direction, which part of the pad is still uncovered).",
+   "Which arm finishes the task and whether the finishing arm's rest pose blocks the final view of the result."
+  ]
+ }
+}

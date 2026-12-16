@@ -1,0 +1,48 @@
+{
+ "episode": 3008,
+ "bowls": [
+  {"id": "B1", "look": "white/pale lavender interior, tan rim", "side": "left"},
+  {"id": "B2", "look": "white/pale lavender interior, tan rim", "side": "center"},
+  {"id": "B3", "look": "white/pale lavender interior, tan rim", "side": "right"}
+ ],
+ "bowls_differ_in_size_or_shape": "no",
+ "attempts": [
+  {
+   "attempt": 1,
+   "arm": "L",
+   "bowl": "B1",
+   "bowl_side_at_grasp": "left",
+   "grip": "rim, one finger inside and one outside",
+   "gripper_pointing": "tilted",
+   "purpose": "place onto another bowl",
+   "released_into": "B2",
+   "release_contact": "resting on or in the target when fingers opened",
+   "after_release_nested": "yes",
+   "after_release_upright": "yes",
+   "evidence": ["00_start.jpg", "01_close_attempt1_L.jpg", "02_carry_attempt1_L.jpg", "03_release_attempt1_L.jpg", "04_after_attempt1_L.jpg"],
+   "note": "Grasped on the rim side facing the center; B1 is visibly tilted while lifted and carried to B2."
+  },
+  {
+   "attempt": 2,
+   "arm": "R",
+   "bowl": "B3",
+   "bowl_side_at_grasp": "right",
+   "grip": "rim, one finger inside and one outside",
+   "gripper_pointing": "tilted",
+   "purpose": "place onto another bowl",
+   "released_into": "B1",
+   "release_contact": "resting on or in the target when fingers opened",
+   "after_release_nested": "yes",
+   "after_release_upright": "yes",
+   "evidence": ["05_close_attempt2_R.jpg", "06_carry_attempt2_R.jpg", "07_release_attempt2_R.jpg", "08_after_attempt2_R.jpg"],
+   "note": "Grasped on the outer (right) rim; B3 placed into the B2+B1 stack, so it sits directly in B1."
+  }
+ ],
+ "base_bowl": "B2",
+ "base_bowl_moved_before_stacking": "no",
+ "base_bowl_position_at_start": "middle",
+ "end_three_stacked_all_upright": "yes",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "The carried bowl is held strongly tilted during both carries yet settles nested and upright on release."
+}

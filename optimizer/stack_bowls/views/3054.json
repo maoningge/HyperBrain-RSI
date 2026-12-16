@@ -1,0 +1,78 @@
+{
+ "episode": 3054,
+ "bowls": [
+  {"id": "B1", "look": "green glossy, concentric ring pattern, dark rim (near-left, under left gripper)", "side": "left"},
+  {"id": "B2", "look": "green glossy, concentric ring pattern, dark rim (far-left)", "side": "left"},
+  {"id": "B3", "look": "green glossy, concentric ring pattern, dark rim (far-right)", "side": "right"}
+ ],
+ "bowls_differ_in_size_or_shape": "no",
+ "attempts": [
+  {
+   "attempt": 1,
+   "arm": "R",
+   "bowl": "B3",
+   "bowl_side_at_grasp": "right",
+   "grip": "rim, one finger inside and one outside",
+   "gripper_pointing": "tilted",
+   "purpose": "move on table",
+   "released_into": "table",
+   "release_contact": "resting on or in the target when fingers opened",
+   "after_release_nested": "n/a",
+   "after_release_upright": "yes",
+   "evidence": ["01_close_hold1_R.jpg", "02_mid_hold1_R.jpg", "03_release_hold1_R.jpg", "04_after_hold1_R.jpg"],
+   "note": "Right arm slid/carried B3 from the far right to just right of center, where it becomes the base."
+  },
+  {
+   "attempt": 2,
+   "arm": "L",
+   "bowl": "B2",
+   "bowl_side_at_grasp": "left",
+   "grip": "rim, one finger inside and one outside",
+   "gripper_pointing": "down",
+   "purpose": "nothing lifted",
+   "released_into": "table",
+   "release_contact": "resting on or in the target when fingers opened",
+   "after_release_nested": "n/a",
+   "after_release_upright": "yes",
+   "evidence": ["05_close_hold2_L.jpg", "06_mid_hold2_L.jpg", "07_release_hold2_L.jpg", "08_after_hold2_L.jpg"],
+   "note": "Gripper closed and reopened on B2's rim within about 1.2 s; B2 stayed in place on the table."
+  },
+  {
+   "attempt": 3,
+   "arm": "L",
+   "bowl": "B2",
+   "bowl_side_at_grasp": "left",
+   "grip": "rim, one finger inside and one outside",
+   "gripper_pointing": "down",
+   "purpose": "place onto another bowl",
+   "released_into": "B3",
+   "release_contact": "resting on or in the target when fingers opened",
+   "after_release_nested": "yes",
+   "after_release_upright": "yes",
+   "evidence": ["09_close_hold3_L.jpg", "10_mid_hold3_L.jpg", "11_release_hold3_L.jpg", "12_after_hold3_L.jpg"],
+   "note": "B2 carried tilted from the far left and set into B3; only B1 and the B3 stack remain visible at release."
+  },
+  {
+   "attempt": 4,
+   "arm": "L",
+   "bowl": "B1",
+   "bowl_side_at_grasp": "left",
+   "grip": "rim, one finger inside and one outside",
+   "gripper_pointing": "tilted",
+   "purpose": "place onto another bowl",
+   "released_into": "B2",
+   "release_contact": "resting on or in the target when fingers opened",
+   "after_release_nested": "yes",
+   "after_release_upright": "yes",
+   "evidence": ["13_close_hold4_L.jpg", "14_mid_hold4_L.jpg", "15_release_hold4_L.jpg", "16_after_hold4_L.jpg"],
+   "note": "B1 carried tilted and set onto the B3+B2 stack; wrist view after release shows three nested rims."
+  }
+ ],
+ "base_bowl": "B3",
+ "base_bowl_moved_before_stacking": "yes",
+ "base_bowl_position_at_start": "rightmost",
+ "end_three_stacked_all_upright": "yes",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "Hold 2 was an empty close/open on B2 with no lift, immediately followed by the real grasp (hold 3 close at 13.72 s precedes hold 2's after frame at 13.96 s). The right arm only relocated the base bowl toward center; all stacking was done by the left arm."
+}

@@ -1,0 +1,64 @@
+{
+ "episode": 2323,
+ "cup_side_at_start": "right",
+ "vase_side_at_start": "left",
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "R",
+   "object": "cup",
+   "object_side_at_close": "right",
+   "grip": "cup rim from above",
+   "purpose": "hand the cup to the other arm",
+   "cup_tilted_over_vase_opening_at_mid": "no",
+   "pour_tilt_direction": "n/a",
+   "other_arm_holding_at_mid": "no",
+   "release_where": "cup in the other gripper",
+   "evidence": ["00_start.jpg", "01_close_hold1_R.jpg", "02_mid_hold1_R.jpg", "03_release_hold1_R.jpg", "04_after_hold1_R.jpg", "05_close_hold2_L.jpg"],
+   "note": "The right arm picked the cup up by the rim from above and turned it on its side (mouth toward robot right) near the center line, balls still inside, and the left arm took it there (both grippers closed from 6.40 s to 7.28 s)."
+  },
+  {
+   "hold": 2,
+   "arm": "L",
+   "object": "cup",
+   "object_side_at_close": "center",
+   "grip": "cup wall from the side",
+   "purpose": "carry the cup and pour",
+   "cup_tilted_over_vase_opening_at_mid": "unclear",
+   "pour_tilt_direction": "toward robot right",
+   "other_arm_holding_at_mid": "no",
+   "release_where": "cup on table upright",
+   "evidence": ["04_after_hold1_R.jpg", "05_close_hold2_L.jpg", "06_mid_hold2_L.jpg", "07_release_hold2_L.jpg", "08_after_hold2_L.jpg", "09_end.jpg"],
+   "note": "The left arm took the cup from the right arm, carried it to the robot-left side of the vase, tilted it mouth-first toward the vase, and set it down upright just left of the vase; the cup had balls at 04 (7.88 s) and was empty at 07 (14.80 s)."
+  }
+ ],
+ "balls_left_in_cup_at_end": "none",
+ "balls_outside_vase_at_end": "unclear",
+ "cup_upright_at_end": "yes",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "The cup was handed over in mid-air: the right arm picked it up by the rim and the left arm took it by the wall and did the pour, so the arm that poured is not the arm that picked the cup up. The cup ended up upright, touching the robot-left side of the vase, not back at its start position.",
+ "questionnaire_feedback": {
+  "hard_to_answer": [
+   "balls_outside_vase_at_end: no frame shows inside the vase, and a single dark ball on the dark wood table is about 5 px in the head view; I saw no stray balls in 08/09 (head view and left-wrist close-up) but could not rule them out.",
+   "holds[2].cup_tilted_over_vase_opening_at_mid: the only usable view at 06 is the top-down head view, where the cup mouth lines up with the vase's left rim but its height cannot be judged; neither wrist camera at 06 shows the vase opening.",
+   "pour moment not captured: balls are in the cup at 04 (7.88 s) and gone at 07 (14.80 s), and the mid frame (10.60 s) does not show balls leaving the cup, so whether they went into the vase cannot be seen in any frame.",
+   "object_side_at_close / *_side_at_start: 'center' has no width threshold; at the handover (05) the cup spans about 50-61% of the head-view width, so 'center' vs 'right' was a judgment call.",
+   "holds[1].other_arm_holding_at_mid: answerable only from the hold timing in index.json (L closes at 6.40 s, after the 4.28 s mid); at 02 the left gripper is open directly above the vase, which could be read as about to grab the vase.",
+   "frame order: files are numbered by hold, not by time (05_close_hold2_L at 6.40 s comes before 03 at 7.28 s and 04 at 7.88 s), which is easy to misread as a time sequence when holds overlap."
+  ],
+  "options_that_did_not_fit": [
+   "holds[2].purpose: one hold did three things (took the cup from the other arm, poured, put it down upright); single choice forced 'carry the cup and pour'.",
+   "holds[1].pour_tilt_direction: the right arm turned the cup about 90 degrees (mouth toward robot right) only to hand it over, not to pour; 'n/a' loses that tilt, and the question has no way to record the cup orientation at handover.",
+   "holds[2].grip: the left arm grasped the wall of a cup lying on its side in mid-air; 'from the side' vs 'from above' assumes an upright cup on the table and is ambiguous for a lying cup.",
+   "holds[1].grip: 'cup rim from above' fits, but the right-wrist view at 01 suggests one finger inside the cup and one outside; options do not distinguish a pinch on the rim from a full grasp across the mouth."
+  ],
+  "missing_questions": [
+   "Handover: did the cup change hands, where (side, height), cup orientation at handover, and how long both grippers held it (here about 0.9 s, 6.40-7.28 s).",
+   "Pour position relative to the vase: which side of the vase the cup came from and which way the mouth pointed (here from the robot-left side, mouth toward robot right).",
+   "First frame where the cup is seen empty, and whether any balls were seen falling outside the vase during the pour; needed to locate and check the pour.",
+   "Where the cup was put down relative to the vase and its start position (here upright, touching the left side of the vase), plus vase_side_at_end and whether the vase was ever moved (it was not touched here).",
+   "Any balls spilled before reaching the vase while the cup was carried on its side (none seen here: balls still in the cup at 02 and 04)."
+  ]
+ }
+}

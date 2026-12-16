@@ -1,0 +1,63 @@
+{
+ "episode": 3023,
+ "bowls": [
+  {"id": "B1", "look": "pale light-blue interior, dark navy exterior, cream rim", "side": "left"},
+  {"id": "B2", "look": "pale light-blue interior, dark navy exterior, cream rim", "side": "left"},
+  {"id": "B3", "look": "pale light-blue interior, dark navy exterior, cream rim", "side": "left"}
+ ],
+ "bowls_differ_in_size_or_shape": "no",
+ "attempts": [
+  {
+   "attempt": 1,
+   "arm": "L",
+   "bowl": "B3",
+   "bowl_side_at_grasp": "left",
+   "grip": "rim, one finger inside and one outside",
+   "gripper_pointing": "down",
+   "purpose": "move on table",
+   "released_into": "table",
+   "release_contact": "resting on or in the target when fingers opened",
+   "after_release_nested": "n/a",
+   "after_release_upright": "yes",
+   "evidence": ["00_start.jpg", "01_close_attempt1_L.jpg", "02_carry_attempt1_L.jpg", "03_release_attempt1_L.jpg", "04_after_attempt1_L.jpg"],
+   "note": "B3 was shifted rightward from about x=253 to about x=333 of the 640-px head view (just right of the center line) and left upright on the table."
+  },
+  {
+   "attempt": 2,
+   "arm": "L",
+   "bowl": "B2",
+   "bowl_side_at_grasp": "left",
+   "grip": "rim, one finger inside and one outside",
+   "gripper_pointing": "down",
+   "purpose": "place onto another bowl",
+   "released_into": "B3",
+   "release_contact": "resting on or in the target when fingers opened",
+   "after_release_nested": "yes",
+   "after_release_upright": "yes",
+   "evidence": ["05_close_attempt2_L.jpg", "06_carry_attempt2_L.jpg", "07_release_attempt2_L.jpg", "08_after_attempt2_L.jpg"],
+   "note": ""
+  },
+  {
+   "attempt": 3,
+   "arm": "L",
+   "bowl": "B1",
+   "bowl_side_at_grasp": "left",
+   "grip": "rim, one finger inside and one outside",
+   "gripper_pointing": "down",
+   "purpose": "place onto another bowl",
+   "released_into": "B2",
+   "release_contact": "resting on or in the target when fingers opened",
+   "after_release_nested": "yes",
+   "after_release_upright": "yes",
+   "evidence": ["09_close_attempt3_L.jpg", "10_carry_attempt3_L.jpg", "11_release_attempt3_L.jpg", "12_after_attempt3_L.jpg"],
+   "note": "B1 went onto the B3+B2 stack, i.e. directly into B2."
+  }
+ ],
+ "base_bowl": "B3",
+ "base_bowl_moved_before_stacking": "yes",
+ "base_bowl_position_at_start": "rightmost",
+ "end_three_stacked_all_upright": "yes",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "Only the left arm was used; its first grasp did not stack anything but moved the base bowl B3 rightward to just past the center line before B2 and then B1 were nested into it."
+}

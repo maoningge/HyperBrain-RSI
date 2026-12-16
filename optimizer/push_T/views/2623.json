@@ -1,0 +1,29 @@
+{
+ "episode": 2623,
+ "pad_visible_at_start": "partly",
+ "T_vs_pad_at_start": "T sits about three T-widths to the robot's right of the pad and slightly farther away; its stem points toward-robot/left while the pad's stem points toward-robot/right, so it needs roughly a 110 degree counterclockwise turn",
+ "rotation_needed_at_start": "large",
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "gripper_shape": "closed fist",
+   "contact_on_T": "side of the crossbar",
+   "push_directions": ["to robot's left", "toward robot"],
+   "turned_T": "counterclockwise seen from above",
+   "position_vs_pad_after": "closer",
+   "angle_vs_pad_after": "closer",
+   "other_arm_in_contact": "no",
+   "evidence": ["00_start.jpg", "01_close_hold1_L.jpg", "02_during_hold1_L.jpg", "03_during_hold1_L.jpg", "04_during_hold1_L.jpg", "05_during_hold1_L.jpg", "06_during_hold1_L.jpg", "07_during_hold1_L.jpg", "08_during_hold1_L.jpg", "09_during_hold1_L.jpg", "12_during_hold1_L.jpg", "13_during_hold1_L.jpg", "14_release_hold1_L.jpg"],
+   "note": "The fist pushes on the far side of the crossbar to slide the T left and toward the robot while turning it (02-08), then makes small corrections near the stem end/side over the pad (09-13)."
+  }
+ ],
+ "order": "together",
+ "T_ever_lifted": "no",
+ "last_clear_view_of_result": "14_release_hold1_L.jpg",
+ "offset_in_that_view": "small offset",
+ "end_view_blocked_by_arm": "yes",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "In the settle/end head view the left gripper, back at its rest pose, covers the crossbar's left end, so the result is judged from the left wrist view at release, where a thin gray pad rim shows beside the crossbar end. In 04 the left wrist view shows the fingers partly apart mid-hold."
+}

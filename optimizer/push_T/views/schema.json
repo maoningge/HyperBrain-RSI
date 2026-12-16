@@ -1,0 +1,29 @@
+{
+ "episode": 0,
+ "pad_visible_at_start": "yes|partly|no",
+ "T_vs_pad_at_start": "<a few words: where the T block is relative to the pad, and roughly how much it must turn>",
+ "rotation_needed_at_start": "none|small (under about 30 degrees)|large|unclear",
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L|R (copy from the label)",
+   "gripper_shape": "closed fist|other|unclear",
+   "contact_on_T": "end of the stem|side of the stem|end of the crossbar|side of the crossbar|where stem meets crossbar|top face|no contact|unclear",
+   "push_directions": ["[multi] away from robot|toward robot|to robot's left|to robot's right|unclear"],
+   "turned_T": "clockwise seen from above|counterclockwise seen from above|no|unclear",
+   "position_vs_pad_after": "closer|about the same|farther|unclear",
+   "angle_vs_pad_after": "closer|about the same|farther|unclear",
+   "other_arm_in_contact": "yes|no|unclear",
+   "evidence": ["<file names>"],
+   "note": "<at most one sentence, or empty>"
+  }
+ ],
+ "order": "turn then slide|slide then turn|together|only slide|only turn|slide with an unintended turn, then correct|unclear",
+ "T_ever_lifted": "yes|no|unclear",
+ "last_clear_view_of_result": "<file name, or none>",
+ "offset_in_that_view": "aligned|small offset|large offset|unclear",
+ "end_view_blocked_by_arm": "yes|no",
+ "end_grippers_open": "yes|no|unclear",
+ "end_arms_back_like_start": "yes|no|unclear",
+ "unusual": "<at most two sentences, or empty>"
+}

@@ -1,0 +1,42 @@
+{
+ "episode": 2694,
+ "pad_visible_at_start": "partly",
+ "T_vs_pad_at_start": "T near center (slightly left), pad about 1/3 image width to its right at about the same depth, partly under the right gripper; T stem points to robot's right while pad stem points away (tilted right), so about 70-90 degrees counterclockwise turn needed",
+ "rotation_needed_at_start": "large",
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "gripper_shape": "closed fist",
+   "contact_on_T": "side of the crossbar",
+   "push_directions": ["to robot's right", "toward robot"],
+   "turned_T": "clockwise seen from above",
+   "position_vs_pad_after": "closer",
+   "angle_vs_pad_after": "farther",
+   "other_arm_in_contact": "no",
+   "evidence": ["00_start.jpg", "01_close_hold1_L.jpg", "02_during_hold1_L.jpg", "03_during_hold1_L.jpg", "04_release_hold1_L.jpg"],
+   "note": "Fist pressed the outer face of the crossbar and slid the T about half way toward the pad, but it turned about 20 degrees clockwise, the wrong way."
+  },
+  {
+   "hold": 2,
+   "arm": "R",
+   "gripper_shape": "closed fist",
+   "contact_on_T": "side of the crossbar",
+   "push_directions": ["to robot's right", "away from robot"],
+   "turned_T": "counterclockwise seen from above",
+   "position_vs_pad_after": "closer",
+   "angle_vs_pad_after": "closer",
+   "other_arm_in_contact": "no",
+   "evidence": ["05_close_hold2_R.jpg", "06_during_hold2_R.jpg", "07_during_hold2_R.jpg", "08_during_hold2_R.jpg", "09_during_hold2_R.jpg", "10_during_hold2_R.jpg", "11_during_hold2_R.jpg", "12_during_hold2_R.jpg", "13_release_hold2_R.jpg"],
+   "note": "Fist pushed the back of the crossbar (later its end), turning the T about 90 degrees counterclockwise while sliding it right onto the pad, with a slight clockwise touch-up near the end (10 to 11)."
+  }
+ ],
+ "order": "slide then turn",
+ "T_ever_lifted": "no",
+ "last_clear_view_of_result": "13_release_hold2_R.jpg",
+ "offset_in_that_view": "small offset",
+ "end_view_blocked_by_arm": "yes",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "Hold 1 turned the T about 20 degrees clockwise (away from the needed counterclockwise turn), and hold 2 did the whole rotation while also sliding the remaining half of the distance. Right wrist view at release and settle shows a thin gray pad margin along the crossbar's left end and the stem's left side; the head end view is partly hidden by the right gripper."
+}

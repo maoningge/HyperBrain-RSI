@@ -1,0 +1,45 @@
+{
+ "episode": 2394,
+ "cup_side_at_start": "center",
+ "vase_side_at_start": "right",
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "object": "cup",
+   "cup_state_at_close": "upright on the table",
+   "grip": "cup rim",
+   "actions": ["pick up the cup", "hand the cup to the other arm"],
+   "cup_position_when_pouring": "n/a",
+   "pour_tilt_direction": "n/a",
+   "handover_where": "mid-table, left of the vase at about its depth, raised above the table (height unclear)",
+   "release_where": "cup in the other gripper",
+   "cup_put_down_where": "n/a",
+   "evidence": ["01_close_hold1_L.jpg", "02_during_hold1_L.jpg", "03_during_hold1_L.jpg", "04_during_hold1_L.jpg", "05_close_hold2_R.jpg", "06_during_hold1_L.jpg", "07_release_hold1_L.jpg"],
+   "note": "Left arm lifted the cup by the rim and turned it onto its side in mid-air with balls still visible inside before the right arm took it."
+  },
+  {
+   "hold": 2,
+   "arm": "R",
+   "object": "cup",
+   "cup_state_at_close": "in the other gripper",
+   "grip": "cup wall",
+   "actions": ["take the cup from the other arm", "pour", "put the cup down"],
+   "cup_position_when_pouring": "to the vase's right",
+   "pour_tilt_direction": "toward robot left",
+   "handover_where": "mid-table, left of the vase at about its depth, raised above the table (height unclear)",
+   "release_where": "cup on the table upright",
+   "cup_put_down_where": "left of the vase, near the cup's start spot (slightly nearer the robot)",
+   "evidence": ["05_close_hold2_R.jpg", "08_during_hold2_R.jpg", "09_during_hold2_R.jpg", "10_during_hold2_R.jpg", "11_during_hold2_R.jpg", "12_during_hold2_R.jpg", "13_during_hold2_R.jpg", "14_release_hold2_R.jpg", "15_settle.jpg", "16_after_hold2_R.jpg"],
+   "note": "Right wrist view at 11 shows a ball rolling over the rim toward the vase; by 12 the cup is back upright above the vase."
+  }
+ ],
+ "handover": "yes",
+ "first_frame_cup_seen_empty": "unclear",
+ "balls_left_in_cup_at_end": "unclear",
+ "balls_seen_outside_vase_at_end": "none seen",
+ "cup_upright_at_end": "yes",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "The left arm held the cup sideways in mid-air for about 3 s before the handover, with no spill seen. The cup bottom is never visible after the pour, so whether it is fully empty cannot be confirmed."
+}

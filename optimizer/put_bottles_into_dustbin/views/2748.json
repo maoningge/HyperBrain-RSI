@@ -1,0 +1,79 @@
+{
+ "episode": 2748,
+ "dustbin_side": "left",
+ "bottles": [
+  {"id": "B1", "look": "white bottle with blue cap and blue label", "size": "medium", "state": "standing", "side": "left"},
+  {"id": "B2", "look": "magenta bottle with black cap", "size": "medium", "state": "standing", "side": "left"},
+  {"id": "B3", "look": "pale yellow bottle with green-labelled white cap", "size": "medium", "state": "lying", "side": "center"},
+  {"id": "B4", "look": "small white pill-style bottle", "size": "small", "state": "standing", "side": "right"}
+ ],
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "bottle": "B1",
+   "bottle_state_at_close": "standing",
+   "grip": "upper body near the cap",
+   "approach": "from the side",
+   "actions": ["pick up from the table", "drop into the dustbin"],
+   "handover_where": "n/a",
+   "release_where": "above the dustbin",
+   "bottle_after_release": "seen inside the dustbin",
+   "other_arm_moving_at_same_time": "no",
+   "evidence": ["00_start.jpg", "01_close_hold1_L.jpg", "02_release_hold1_L.jpg", "03_after_hold1_L.jpg", "13_settle.jpg", "14_after_hold4_L.jpg"],
+   "note": "Blue-and-white bottle is visible inside the bin in the later left-wrist views."
+  },
+  {
+   "hold": 2,
+   "arm": "L",
+   "bottle": "B2",
+   "bottle_state_at_close": "standing",
+   "grip": "middle of the body",
+   "approach": "from the side",
+   "actions": ["pick up from the table", "drop into the dustbin"],
+   "handover_where": "n/a",
+   "release_where": "above the dustbin",
+   "bottle_after_release": "left the table and not seen elsewhere",
+   "other_arm_moving_at_same_time": "no",
+   "evidence": ["04_close_hold2_L.jpg", "05_release_hold2_L.jpg", "06_after_hold2_L.jpg", "13_settle.jpg", "14_after_hold4_L.jpg"],
+   "note": ""
+  },
+  {
+   "hold": 3,
+   "arm": "L",
+   "bottle": "B4",
+   "bottle_state_at_close": "standing",
+   "grip": "upper body near the cap",
+   "approach": "from the side",
+   "actions": ["pick up from the table", "drop into the dustbin"],
+   "handover_where": "n/a",
+   "release_where": "above the dustbin",
+   "bottle_after_release": "left the table and not seen elsewhere",
+   "other_arm_moving_at_same_time": "no",
+   "evidence": ["07_close_hold3_L.jpg", "08_release_hold3_L.jpg", "09_after_hold3_L.jpg"],
+   "note": "Right-side bottle was reached and picked directly by the left arm, no handover."
+  },
+  {
+   "hold": 4,
+   "arm": "L",
+   "bottle": "B3",
+   "bottle_state_at_close": "lying",
+   "grip": "lower body",
+   "approach": "from above",
+   "actions": ["pick up from the table", "drop into the dustbin"],
+   "handover_where": "n/a",
+   "release_where": "above the dustbin",
+   "bottle_after_release": "seen inside the dustbin",
+   "other_arm_moving_at_same_time": "no",
+   "evidence": ["10_close_hold4_L.jpg", "11_during_hold4_L.jpg", "12_release_hold4_L.jpg", "13_settle.jpg", "14_after_hold4_L.jpg", "15_end.jpg"],
+   "note": "Lying bottle grasped top-down near its base end and carried cap-up to the bin."
+  }
+ ],
+ "order_dropped": "B1, B2, B4, B3",
+ "handovers": "0",
+ "handover_bottles_started_on": "none",
+ "bottles_left_on_table_at_end": "0",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "The left arm did all four pick-and-drops in about 11 s, including the right-side B4, with no handover and the right arm never moving. B3's side is borderline (its center sits at the left edge of the middle tenth)."
+}

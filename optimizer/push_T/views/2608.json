@@ -1,0 +1,29 @@
+{
+ "episode": 2608,
+ "pad_visible_at_start": "no",
+ "T_vs_pad_at_start": "pad hidden under left gripper at start; from 01 (T unmoved): T well to the robot's right of the pad and slightly farther, stem pointing right vs pad stem pointing away/up-right, needs roughly 45 deg counterclockwise",
+ "rotation_needed_at_start": "large",
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "gripper_shape": "closed fist",
+   "contact_on_T": "side of the stem",
+   "push_directions": ["to robot's left", "toward robot"],
+   "turned_T": "counterclockwise seen from above",
+   "position_vs_pad_after": "closer",
+   "angle_vs_pad_after": "closer",
+   "other_arm_in_contact": "no",
+   "evidence": ["00_start.jpg", "01_close_hold1_L.jpg", "02_during_hold1_L.jpg", "03_during_hold1_L.jpg", "04_during_hold1_L.jpg", "05_during_hold1_L.jpg", "06_during_hold1_L.jpg", "07_during_hold1_L.jpg", "09_during_hold1_L.jpg", "10_during_hold1_L.jpg", "11_during_hold1_L.jpg", "12_during_hold1_L.jpg", "13_during_hold1_L.jpg", "14_during_hold1_L.jpg", "15_release_hold1_L.jpg"],
+   "note": "Fist first pushed the stem-side face of the crossbar leftward, sliding the T ~100 px left while swinging it ~90 deg clockwise (wrong way, 02-04), then worked the side of the stem to slide it onto the pad and turn it ~130 deg counterclockwise (05-11), and finished with small pushes on the stem end toward the robot (11-14)."
+  }
+ ],
+ "order": "slide with an unintended turn, then correct",
+ "T_ever_lifted": "no",
+ "last_clear_view_of_result": "15_release_hold1_L.jpg",
+ "offset_in_that_view": "aligned",
+ "end_view_blocked_by_arm": "yes",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "The pad was hidden under the left gripper at start and the whole task was one continuous left-arm fist hold, with an early ~90 deg clockwise wrong-way turn that was later corrected. In settle/end the returned left gripper hides the T, so the release frame is the last clear view."
+}

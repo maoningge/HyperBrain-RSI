@@ -1,0 +1,126 @@
+{
+ "episode": 2723,
+ "dustbin_side": "left",
+ "bottles": [
+  {"id": "B1", "look": "Coca-Cola bottle, red label and red cap", "state": "standing", "side": "left"},
+  {"id": "B2", "look": "white cylindrical bottle, domed top, pinkish base", "state": "standing", "side": "right"},
+  {"id": "B3", "look": "small white yogurt bottle (简醇 label), white cap", "state": "standing", "side": "right"},
+  {"id": "B4", "look": "green Sprite bottle", "state": "standing", "side": "right"}
+ ],
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "L",
+   "bottle": "B1",
+   "bottle_state_at_close": "standing",
+   "grip": "middle of the body",
+   "gripper_pointing": "sideways",
+   "purpose": "carry to the dustbin",
+   "release_where": "above the dustbin",
+   "release_contact": "dropped from above the dustbin opening",
+   "in_dustbin_after": "yes",
+   "evidence": ["00_start.jpg", "01_close_hold1_L.jpg", "02_mid_hold1_L.jpg", "03_release_hold1_L.jpg", "04_after_hold1_L.jpg", "08_after_hold2_L.jpg"],
+   "note": "Left wrist shows the lower label text (经典美味) while holding; the red Coke cap is visible on the bin floor in the left wrist views from 08 onward."
+  },
+  {
+   "hold": 2,
+   "arm": "L",
+   "bottle": "B2",
+   "bottle_state_at_close": "standing",
+   "grip": "unclear",
+   "gripper_pointing": "sideways",
+   "purpose": "carry to the dustbin",
+   "release_where": "above the dustbin",
+   "release_contact": "dropped from above the dustbin opening",
+   "in_dustbin_after": "unclear",
+   "evidence": ["00_start.jpg", "05_close_hold2_L.jpg", "06_mid_hold2_L.jpg", "07_release_hold2_L.jpg", "08_after_hold2_L.jpg"],
+   "note": "Wrist view shows the domed top and a seam but the finger contact height is out of view; B2 is gone from the table at 08 yet not visible inside the bin."
+  },
+  {
+   "hold": 3,
+   "arm": "R",
+   "bottle": "B3",
+   "bottle_state_at_close": "standing",
+   "grip": "near the cap",
+   "gripper_pointing": "down",
+   "purpose": "hand over to the other arm",
+   "release_where": "into the other gripper",
+   "release_contact": "let go after the other gripper closed",
+   "in_dustbin_after": "n/a",
+   "evidence": ["09_close_hold3_R.jpg", "10_mid_hold3_R.jpg", "11_release_hold3_R.jpg", "12_after_hold3_R.jpg", "13_close_hold4_L.jpg"],
+   "note": "Top-down grasp with the cap filling the right wrist view; bottle lifted and brought left of the table center where the left gripper took it by the body."
+  },
+  {
+   "hold": 4,
+   "arm": "L",
+   "bottle": "B3",
+   "bottle_state_at_close": "in the other gripper",
+   "grip": "middle of the body",
+   "gripper_pointing": "sideways",
+   "purpose": "take from the other arm",
+   "release_where": "above the dustbin",
+   "release_contact": "dropped from above the dustbin opening",
+   "in_dustbin_after": "unclear",
+   "evidence": ["11_release_hold3_R.jpg", "13_close_hold4_L.jpg", "14_mid_hold4_L.jpg", "15_release_hold4_L.jpg", "16_after_hold4_L.jpg"],
+   "note": "After taking B3 the left arm carried it to the bin; B3 is gone from the table at 16 but not visible inside the bin."
+  },
+  {
+   "hold": 5,
+   "arm": "R",
+   "bottle": "B4",
+   "bottle_state_at_close": "standing",
+   "grip": "unclear",
+   "gripper_pointing": "sideways",
+   "purpose": "hand over to the other arm",
+   "release_where": "into the other gripper",
+   "release_contact": "let go after the other gripper closed",
+   "in_dustbin_after": "n/a",
+   "evidence": ["17_close_hold5_R.jpg", "18_mid_hold5_R.jpg", "19_release_hold5_R.jpg", "21_close_hold6_L.jpg"],
+   "note": "Right wrist view is centred on the shoulder between neck and label while the head view suggests roughly mid-height, so the grip lies between the offered options."
+  },
+  {
+   "hold": 6,
+   "arm": "L",
+   "bottle": "B4",
+   "bottle_state_at_close": "in the other gripper",
+   "grip": "middle of the body",
+   "gripper_pointing": "sideways",
+   "purpose": "take from the other arm",
+   "release_where": "above the dustbin",
+   "release_contact": "dropped from above the dustbin opening",
+   "in_dustbin_after": "yes",
+   "evidence": ["19_release_hold5_R.jpg", "21_close_hold6_L.jpg", "22_mid_hold6_L.jpg", "23_release_hold6_L.jpg", "24_after_hold6_L.jpg"],
+   "note": "Left gripper took B4 at the label below the right gripper, carried it to the bin; only a small green patch inside the bin outline (head view 24) shows it landed in."
+  }
+ ],
+ "bottles_in_dustbin_at_end": "unclear",
+ "handovers": "2",
+ "handover_bottles_started_on": "right",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "B2 started right of the head-view midline but the left arm picked it directly with no handover; only the two rightmost bottles (B3, B4) were handed over. Both white bottles (B2, B3) vanished from the table after release over the bin but were never seen inside it, while the table is empty at the end.",
+ "questionnaire_feedback": {
+  "hard_to_answer": [
+   "in_dustbin_after / bottles_in_dustbin_at_end: the bin is at the far left edge of the head view, dark inside and largely occluded by the left arm; the left wrist only glimpses part of the bin floor at 'after' moments, so B2/B3 could not be confirmed inside (only B1 cap and a small green patch for B4 were seen).",
+   "grip: the wrist camera sits above/behind the fingers and the head view is too small to see the contact point, so grip height must be inferred; holds 2 and 5 stayed unresolved.",
+   "gripper_pointing: no angle threshold separates 'sideways' from 'tilted'; the default wrist view already looks somewhat downward, so 'sideways' was used for everything that was not clearly top-down.",
+   "side: no tolerance band defines 'center'; B2 sits about 8% of the image width right of the midline yet was handled like a left-side bottle, so the image midline does not match the robot's reach split.",
+   "release_contact: at the 'release' snapshot the gripper is at the bin rim and the drop height above the opening cannot be judged, so 'dropped from above' vs 'placed down' inside the bin is not really separable.",
+   "frame order: with overlapping holds the index is ordered by hold, not time (13 at 6.84 s follows 12 at 8.20 s; 11 and 14 are the same instant at 7.60 s), which makes the sequence easy to misread."
+  ],
+  "options_that_did_not_fit": [
+   "holds[5].grip: grasp around the shoulder / upper body between neck and label; no 'upper body' option.",
+   "holds[4].purpose and holds[6].purpose: the receiving arm both took the bottle from the other arm and carried it to the dustbin; only one purpose can be given.",
+   "handovers: unclear whether a JSON number or a string is expected; written as the string \"2\" to match the other quoted fields."
+  ],
+  "missing_questions": [
+   "Where the handover happens (here slightly left of the table center, bottle lifted well above the table) and at what height.",
+   "Relative grip positions in a handover (giver held near the cap/top or shoulder, receiver held mid-body below it), which is what keeps the grippers from colliding.",
+   "Grasp choice by bottle size: the short yogurt bottle was grasped top-down, the tall bottles from the side.",
+   "Order in which bottles were cleared (here: left-reachable B1, B2 first by the left arm, then right-side B3, B4 via handover).",
+   "Whether the idle arm moves in parallel (the right arm was already approaching B3 during hold 2), which matters for speed.",
+   "Which arm finally drops each bottle into the bin (always the left arm here, the side the bin is on).",
+   "Whether bottles that leave the table could land outside the bin (no question checks the floor around the bin)."
+  ]
+ }
+}

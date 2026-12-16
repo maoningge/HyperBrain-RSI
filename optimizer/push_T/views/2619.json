@@ -1,0 +1,29 @@
+{
+ "episode": 2619,
+ "pad_visible_at_start": "yes",
+ "T_vs_pad_at_start": "T is right of the pad and slightly nearer the robot; T stem points to robot's right while pad stem points away-left, so it needs roughly 110-120 degrees counterclockwise",
+ "rotation_needed_at_start": "large",
+ "holds": [
+  {
+   "hold": 1,
+   "arm": "R",
+   "gripper_shape": "closed fist",
+   "contact_on_T": "end of the crossbar",
+   "push_directions": ["away from robot", "to robot's left", "toward robot"],
+   "turned_T": "counterclockwise seen from above",
+   "position_vs_pad_after": "closer",
+   "angle_vs_pad_after": "closer",
+   "other_arm_in_contact": "no",
+   "evidence": ["00_start.jpg", "01_close_hold1_R.jpg", "02_during_hold1_R.jpg", "03_during_hold1_R.jpg", "04_during_hold1_R.jpg", "05_during_hold1_R.jpg", "06_during_hold1_R.jpg", "07_during_hold1_R.jpg", "08_release_hold1_R.jpg", "10_end.jpg"],
+   "note": "Contact moved during the hold (wrist view): near side of the stem while turning (02), back of the crossbar (04), then the crossbar end that is away-right for the final leftward, slightly toward-robot slide (06-07)."
+  }
+ ],
+ "order": "together",
+ "T_ever_lifted": "no",
+ "last_clear_view_of_result": "10_end.jpg",
+ "offset_in_that_view": "aligned",
+ "end_view_blocked_by_arm": "no",
+ "end_grippers_open": "yes",
+ "end_arms_back_like_start": "yes",
+ "unusual": "The whole task is one continuous right-arm fist push of about 6.6 s, with most of the large turn done while sliding toward the pad by 05. In the head view the finger appears to sit at the stem-crossbar junction, which conflicts with the wrist view; the contact answer follows the wrist view."
+}

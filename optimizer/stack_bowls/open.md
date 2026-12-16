@@ -1,0 +1,13 @@
+# stack_bowls: to verify in simulation (optimizer only)
+
+Sources: `demo_stats.json` (all 100 demos, episodes 3000–3099) and `views/` (10 demos: 3023, 3013, 3054 by strata, 3008, 3011, 3007, 3048, 3001, 3091, 3094 by random fill, seed 0; questionnaire answered by Claude Opus 5.5 subagents, one per demo, 2026-10-26). `views/excluded/3080.json` was viewed under the first hold definition, which put 3080 in the sample instead of 3054; it is kept but not counted.
+
+- S1: does moving the base bowl toward the middle help our primitives, or is it only how the teleoperator worked? Compare episodes with and without the move.
+- Gripper angle at grasp: viewers answered tilted 23/29 and down 6/29, but several called it a close judgement; not put in the notes.
+- Rim grasp: whether our gripper holds a bowl reliably by the rim, and how far the bowl tilts while carried.
+- Release: how low the bowl must be before opening for it to settle nested.
+- Round 1 (place_on with measure_hang): verify in the next digest (a) whether locate measures a held bowl at all (result measured, locates per measure; a held bowl was never located in the round-1 runs) and whether hang_m/tilt_deg track the lead's true tilts (compare with truth orientation per layout); (b) levels: does the tilt fall ~10 deg per 10 deg turned (wall wedged in the pads: leveling works) or come back (friction-limited slip: it cannot), and does a 10 deg turn at speed 0.3 drop the bowl (L7 lost one in a 40 deg turn combined with a translation); (c) carry_z, floor_z and clear_m per placement and whether the stack moved; no_clearance/no_carry counts (L0 carried a narrow bowl at TCP 0.90 over a two-stack and nested, so a floor above that would have refused it); (d) steps per place_on call (estimate 80-110 + ~16 per 10 deg).
+- Fit of a tilted bowl: shape_fit models an upright solid; its bottom_z for a tilted held bowl is taken as the lowest point without a bench check. A bias here moves floor_z and the tilt estimate directly.
+- Tilt model in the tool: cross-section with the base half the rim width and the TCP 1.5 cm below the rim when unknown; not checked against true orientations.
+- Not tried yet: a deeper rim grasp (runs closed with the TCP 1.2-2 cm below top_z); a grasp with the fingers pre-tilted towards the bowl centre (demo viewers saw tilted grasps 23/29); a two-arm carry by opposite rim points (centre of mass under the grip line, no hang).
+- 8/100 demos (3092–3099) report a gripper reading of exactly 0.0 while holding; in the other demos the per-attempt median reading is 0.047 (p5–p95 0.009–0.117, 255 attempts). Source of the difference unknown; the hold reading is not used in the notes.
