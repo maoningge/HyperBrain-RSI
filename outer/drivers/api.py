@@ -393,7 +393,13 @@ def run(req, chat_fn=None):
                     out = f"error: {type(exc).__name__}: {exc}"
                 record["tools"].append({"name": call.get("name"), "input": call.get("input"), "output": out[:2000]})
                 results.append({"type": "tool_result", "tool_use_id": call.get("id"), "content": out})
-            messages.append({"role": "user", "content": results + files.image_blocks()})
+            extra = files.image_blocks()
+            if req.max_usd and cost >= 0.65 * req.max_usd:
+                extra.append({"type": "text", "text": (
+                    f"[budget notice: ${cost:.2f} / ${req.max_usd:.2f} spent. Stop further exploration, "
+                    "make your targeted edit now (or decide no change), and return your final JSON summary.]"
+                )})
+            messages.append({"role": "user", "content": results + extra})
             log.write(json.dumps(record) + "\n")
             log.flush()
     result.turns, result.wall_s, result.cost_usd, result.usage = turns, time.monotonic() - start, cost, usage

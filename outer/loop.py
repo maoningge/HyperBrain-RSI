@@ -114,8 +114,8 @@ LEAD_HINT = "lead_hint.md"  # optional human note in a round's inputs/; the ledg
 
 CONFIG = {
     "layouts": "0-9", "train_seed": 0, "val_seed": 1, "gpus": [0, 1, 2, 3, 4, 5, 6, 7], "gpu_max_used_mib": 16000, "gpu_batches": 2,
-    "driver": "api", "driver_model": None, "driver_effort": "xhigh", "driver_max_turns": None, "driver_max_wall_s": None,
-    "driver_max_usd": 3.0, "repair_passes": 1,
+    "driver": "api", "driver_model": None, "driver_effort": "high", "driver_max_turns": None, "driver_max_wall_s": None,
+    "driver_max_usd": 5.0, "repair_passes": 1,
     "max_round_usd": 25.0, "default_episode_usd": 0.70, "episodes_per_batch": 10,
     "min_pairs": 8, "min_score_gain": 0.0, "stop_after": 2, "poll_s": 300,
     "executor_max_turns": None,  # set (e.g. 3) only to smoke-test the chain: HPP_MAX_TURNS for every batch
@@ -420,12 +420,12 @@ class Round:
         return self.root / f"r{self.state['round']}"
 
     def stopped(self):
-        """stop_after rounds in a row without gain; invalid runs and driver errors do not count."""
+        """stop_after rounds in a row without gain; invalid runs do not count."""
         streak = 0
         for r in reversed(self.ledger):
             if r.get("gain"):
                 break
-            if r.get("verdict") in ("reject", "guard_fail", "no_change"):
+            if r.get("verdict") in ("reject", "guard_fail", "no_change", "driver_error"):
                 streak += 1
         return streak >= self.cfg["stop_after"]
 
@@ -840,7 +840,7 @@ def cmd_step(args, repeat=False):
                 launch=args.launch, auto_merge=args.auto_merge)
     while True:
         phase = rnd.step()
-        if not repeat or phase == "stopped":
+        if not repeat or phase in ("stopped", "waiting_merge"):
             return
         if phase == "done":
             continue
