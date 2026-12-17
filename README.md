@@ -1,6 +1,6 @@
 # HyperBrain-RSI
 
-HyperBrain-RSI is an LLM agent for RoboDojo simulation: for each episode a model (GPT-6.2 Astra at reasoning effort xhigh, over an OpenAI chat endpoint) writes Python that drives the two arms through `robo` primitives (SAM3 perception, IK and cuRobo motion planning, grippers), guided by `notes/` and the task tools in `tools/`. The adapter supports `RoboDojo` / `arx_x5` / `joint`.
+HyperBrain-RSI is an LLM agent for RoboDojo simulation: for each episode a model (GPT-6.2 Astra at reasoning effort xhigh, over an OpenAI chat endpoint) writes Python that drives the two arms through `robo` primitives (SAM3 perception, IK and cuRobo motion planning, grippers), guided by the official `obs["extra_info"]["detailed_instruction"]`, `notes/handbook.md`, and the task tools in `tools/`. The adapter supports `RoboDojo` / `arx_x5` / `joint`.
 
 <p align="center">
   <img src="assets/architecture.svg" alt="HyperBrain-RSI Architecture" width="100%"/>
@@ -115,8 +115,3 @@ Standard keys as in `policy/demo_policy/deploy.yml`. Policy keys:
 Environment variables override the file: `HPP_API`, `HPP_MODEL`, `HPP_EFFORT`, `HPP_API_BASE_URL`, `HPP_API_KEY_FILE`, `HPP_API_PROXY`, `HPP_RUNS` (log root) and `HPP_BATCH` (log subdirectory).
 
 Each episode writes its logs to `<runs_dir>/<HPP_BATCH, default adhoc>/<task_name>/<timestamp>/`: `meta.json` (task, instruction, model, steps, end reason, tokens and cost), `events.jsonl` (every robo call with its arguments, result and steps), `obs/` (the images shown to the model), `prompt.md` (the system prompt), `agent/transcript.jsonl` (every API request and reply) and `errors.log`.
-
-## Notes
-
-- `deploy.py` differs from `policy/demo_policy/deploy.py`: it opens and closes each episode with two extra calls (`begin_episode` with the task name and step limit, `end_episode` with the steps taken), sends each observation with the step count, and steps whatever chunk `get_action` returns (`{"wait": true}` steps nothing; `{"done": true}` holds the last pose to the step limit, then the evaluator scores once).
-- Camera frames reach `model.py` decoded (RGB). The PIL reads in `robo/agent.py` and the task tools open image files the policy wrote itself, and `robo/segment.py` converts RGB to BGR right before `cv2.imwrite` of its overlay images; none of these touch XPolicyLab trajectory data.

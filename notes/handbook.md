@@ -1,24 +1,12 @@
 # RoboDojo handbook
 
-These entries hold for every task and add to the robo reference above. Where the task notes or a task tool's docstring say otherwise, follow them. Each section numbers its own entries (R rules, J scoring, P primitives, M practices, F failure patterns); a new entry may replace an older one and names it.
+These entries hold for every task and add to the robo reference above. Where the task description or a task tool's docstring say otherwise, follow them. Each section numbers its own entries (R rules, P primitives, M practices, F failure patterns); a new entry may replace an older one and names it.
 
 ## Rules
 
-- R1 End every episode with both grippers fully open and both arms at the start pose, unless the task notes say otherwise.
-- R2 Where the task notes or a task tool's docstring differ from the instructions above, the robo reference or this handbook (a carry speed, whether to use look_at, one arm or two at once), follow the task notes.
-- R3 Never make a test or checking move that could set off a failure the task checks for (an extra press, lifting an object that must stay down, moving an object off its place, spilling): such a check ends the episode as failed at once (J8).
-
-## Scoring (all tasks)
-
-- J1 "Back at the start pose" means each arm's end effector is within 0.15 m of its start position on every axis and within 20° of its start orientation.
-- J2 A gripper counts as open above a threshold between 0.6 and 0.92 of full opening, depending on the task, and the threshold applies to both grippers; a fully open gripper passes all of them.
-- J3 The checker looks at the scene once per step, at the end of the step. A contact that begins and ends within one move does not count.
-- J4 Success is checked on every step and ends the episode at once with the full score. All its conditions must hold on the same step: the objects in place and, in most tasks, both arms at the start pose (J1).
-- J5 Where a task gives partial scores, the levels are gained in order, at most one per step, and a level once reached is kept for the rest of the episode. The top level counts only together with success; without success the score stays at the level below it.
-- J6 Many levels are gained only on a step where both grippers are open (J2): a finished part scores nothing while a hand still holds something.
-- J7 Places are judged by the objects' centres or bounding boxes, not by contact. Typical tolerances are 7-20 mm sideways; upright means within 3-45° of vertical, depending on the object; at rest means it moved at most about 2 mm since the step before. A "stable" condition is judged on that step only.
-- J8 Some tasks end the episode as failed at once on a forbidden event (too many presses, an object lifted above its start height, an object moved too far from its start); levels reached before it are kept.
-- J9 A few tasks do not check the start pose, and some end the episode as soon as an object is lifted; their task notes say so. Then keep no steps for home.
+- R1 End every episode with both grippers open and both arms at the start pose, unless the task description says otherwise.
+- R2 Where the task description or a task tool's docstring differ from the general guidance above, follow the task description and docstring.
+- R3 Avoid unnecessary test moves that could disturb placed objects, trigger extra presses, lift objects that should stay down, or spill contents.
 
 ## Primitives
 
@@ -41,7 +29,7 @@ These entries hold for every task and add to the robo reference above. Where the
 - M6 Keep the whole hand, fingers included, and what it holds clear of the objects already placed, and order the work so that no later move passes near them. Cross above them level, never sideways at their height.
 - M7 Insert in short steps. A hand that stops high, or an object that slides up in the fingers, means it is blocked: lift, shift a few mm, try again.
 - M8 After a failed call, deal with the hand first: if it still holds the object, set it down (upright, if it is a container) before anything else. Then locate the object again where it now lies, put back any neighbour that was knocked, and call the tool again.
-- M9 Give a failing item one more try with one change; if it fails again, do the other items and come back while the steps allow. Do the parts that score most first.
+- M9 Give a failing item one more try with one change; if it fails again, do the other items and come back while the steps allow. Complete the primary subgoals reliably before spending steps on minor adjustments.
 - M10 Before each new object or retry, compare steps_left with what that action has cost so far plus the final release and home (about 45 steps). Start nothing the steps cannot finish; when short, put down what is in hand and finish.
 - M11 Do not call home() between objects (it moves both arms); the idle arm waits at its start pose or out of the way.
 - M12 To choose among look-alike objects, compare them in the same image and name a match only when kind, shape and colours all agree.

@@ -113,7 +113,8 @@ def check_notes(wd, base, task, rel, scoring_numbers):
     problems = []
     new = (Path(wd) / rel).read_text()
     old = git(wd, "show", f"{base}:{rel}", check=False)
-    if (sections(old).get("Task card") or "").strip() != (sections(new).get("Task card") or "").strip():
+    old_card = (sections(old).get("Task card") or "").strip()
+    if old_card and old_card != (sections(new).get("Task card") or "").strip():
         problems.append(f"{rel}: the Task card section changed; it is generated from the official card")
     for n, line in added_lines(wd, base, rel):
         where = f"{rel}:{n}"

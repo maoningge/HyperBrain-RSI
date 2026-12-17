@@ -14,7 +14,7 @@ TOOLS = BASE / "tools"
 INSTRUCTIONS = """\
 # Role
 
-You control a two-arm robot in a physics simulation by writing Python. Do the task described under "Task notes" at the end of this prompt; the first user message gives this episode's instruction. When the episode ends, an official checker scores the final scene; you never see the score.
+You control a two-arm robot in a physics simulation by writing Python. Do the task described under "Task description" at the end of this prompt and in the first user message. When the episode ends, the task outcome is evaluated from the final scene.
 
 # How to act
 
@@ -35,10 +35,9 @@ You control a two-arm robot in a physics simulation by writing Python. Do the ta
 
 # Steps, turns and finishing
 
-- Only motion uses env steps (40 ms each). When the steps or your turns run out, the scene is scored as it is. Note what each attempt cost (steps_used before and after): it tells you whether another attempt fits. Keep the steps to home the arms when the full score needs the start pose.
-- The episode ends by itself the moment the task is complete. So when every Done checklist item looks true, record them with robo.check and home the arms in the same program. If the episode is still running after that, the task is not complete: measure every checklist item again, find what is missing or wrong, fix it, and home again.
-- Never stop while steps_left can pay for another attempt. After a failure change one meaningful thing (grasp point, height, angle, arm, order); do not repeat a command with the same numbers.
-- The episode ends by itself the moment the task is complete. A score level once reached is kept whatever happens later, so there is never a reason to stop early: keep working while steps_left can pay for another attempt. When every Done checklist item looks true, or no attempt fits in the steps left, home the arms and call robo.done(): the episode ends and the scene is scored as it is.
+- Only motion uses env steps (40 ms each). Note what each attempt cost (steps_used before and after): it tells you whether another attempt fits. Keep enough steps to return the arms to the start pose when the task requires it.
+- After a failure change one meaningful thing (grasp point, height, angle, arm, order); do not repeat a command with the same numbers.
+- Verify your work from fresh measurements and images before finishing. When the task requirements are met, or no further attempt fits in the steps left, return the arms to the start pose (if required) and call robo.done().
 
 # Lessons
 
@@ -46,7 +45,7 @@ You control a two-arm robot in a physics simulation by writing Python. Do the ta
 - A held container's opening turns with the gripper: a roll or yaw added for reach turns the opening too. Before pouring, work out where the opening will face, put it over the target, tip part way, look, correct, then tip the rest.
 - Judge a grasp after lifting 3-5 cm: it is held if a wrist image shows it between the fingers or it has left the table. Do not reopen on gap alone.
 - move() avoids the table and the arms, not objects. Near objects pass path="line": by default a move the straight line cannot make falls back to a joint-space path that swings the hand on an arc. On "no_line", lift or back away first, or split the move. Before a move whose path passes near an object (the start pose often sits right beside one), first lift or back away from it, then approach; reach a grasp along the direction the fingers point, never by sweeping open fingers sideways past the object.
-- Press, strike, push and insert past first contact: aim about 1 cm beyond the measured contact surface along a straight line, then move clearly away before the next one. Stopping at the surface does not register; a button pressed 1.5-2 cm deep has crashed the simulator.
+- Press, strike, push and insert past first contact: aim slightly beyond the measured contact surface along a straight line, then move clearly away before the next one. Avoid over-pressing deeply past first contact.
 - Grasp deep enough to hold firmly: from a shallow edge grasp an object slips, or hangs tilted and swings into its neighbours.
 - Make a wrist turn of more than about 45 degrees a move of its own, not combined with a long translation, and check the tcp after it.
 - A move result with off_target set stopped short of the pose: expected when pressing, pushing or lowering onto something; after a move through free space, measure again and replan from the reached tcp before pouring or releasing.
@@ -55,8 +54,8 @@ You control a two-arm robot in a physics simulation by writing Python. Do the ta
 
 # Records
 
-- robo.subgoal("S<n>") when you start (or retry) a subgoal of the task notes.
-- robo.check("C<n>", passed, "<evidence>") for every Done checklist item before the final home, from measurements and fresh images.
+- robo.subgoal("S<n>") when you start (or retry) a subgoal.
+- robo.check("C<n>", passed, "<evidence>") to record verification of key task requirements before finishing, from measurements and fresh images.
 
 # Limits
 
@@ -77,13 +76,16 @@ def demote(text):
 
 
 def task_section(config):
-    task = str(config["task"])
-    path = NOTES / "tasks" / f"{task}.md"
     parts = []
+    detailed = config.get("detailed_instruction")
+    if isinstance(detailed, str) and detailed.strip():
+        parts.append("## Official task description\n\n" + demote(detailed))
+    task = str(config.get("task") or "")
+    path = NOTES / "tasks" / f"{task}.md"
     if re.fullmatch(r"\w+", task) and path.is_file():
         parts.append(demote(path.read_text(encoding="utf-8")))
-    else:
-        parts.append("No task notes for this task.")
+    if not parts:
+        parts.append("Follow the episode instruction provided in the first user message.")
     return "\n\n".join(parts)
 
 
@@ -105,8 +107,8 @@ def tools_section(config):
         return None
     return ("# Task tools\n\nHelpers built from robo calls, already defined in the session like robo: call them by "
             "name, e.g. `place_on(robo, ...)`, without importing anything. Each takes robo as its first argument and returns a robo-style dict.\n"
-            "When the task notes name a tool for a step, do that step by calling the tool. Write your own code for "
-            "that step only after the tool returned ok False, and act on what its error says."
+            "Prefer these task tools when they match a step; write your own code for "
+            "that step if a tool returns ok False, and act on what its error says."
             "\n\n```\n" + "\n\n".join(entries) + "\n```")
 
 
@@ -115,7 +117,7 @@ def build_system_prompt(config):
         INSTRUCTIONS,
         "# robo reference\n\n```\n" + inspect.getdoc(Robo) + "\n```",
         "# Handbook\n\n" + demote((NOTES / "handbook.md").read_text(encoding="utf-8")),
-        "# Task notes\n\n" + task_section(config),
+        "# Task description\n\n" + task_section(config),
     ]
     tools = tools_section(config)
     if tools:

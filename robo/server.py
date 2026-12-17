@@ -137,7 +137,7 @@ class Episode:
         self.subgoal = None
         self.n_obs = 0
         self.events = open(self.dir / "events.jsonl", "a")
-        self.meta = {"task": task, "instruction": None, "batch": batch,
+        self.meta = {"task": task, "instruction": None, "detailed_instruction": None, "batch": batch,
                      "repo_version": version, "overlay": overlay_digest(), "executor": executor_kind(cfg),
                      "started": datetime.now().isoformat(timespec="seconds"), "step_lim": self.step_lim}
         self.write_meta()
@@ -209,8 +209,16 @@ class RoboService:
             ep.obs = obs
             ep.step = int(obs.get("hpp_step", ep.step))
             ep.step_lim = int(obs.get("hpp_step_lim", ep.step_lim))
+            meta_changed = False
             if ep.meta["instruction"] is None and obs.get("instruction") is not None:
                 ep.meta["instruction"] = obs["instruction"]
+                meta_changed = True
+            extra = obs.get("extra_info")
+            detailed = extra.get("detailed_instruction") if isinstance(extra, dict) else None
+            if ep.meta.get("detailed_instruction") is None and isinstance(detailed, str) and detailed.strip():
+                ep.meta["detailed_instruction"] = detailed
+                meta_changed = True
+            if meta_changed:
                 ep.write_meta()
             self.cond.notify_all()
         if first:
@@ -275,7 +283,8 @@ class RoboService:
             cmd, cwd = [sys.executable, "-m", "robo.testdrive"], REPO
         elif kind == "api":
             cfg = self.cfg
-            config = {"task": ep.meta["task"], "instruction": ep.meta["instruction"], "run_dir": str(ep.dir),
+            config = {"task": ep.meta["task"], "instruction": ep.meta["instruction"],
+                      "detailed_instruction": ep.meta.get("detailed_instruction"), "run_dir": str(ep.dir),
                       "work_dir": str(work), "session": env["ROBO_SESSION"], "robo_url": self.url,
                       "api": os.environ.get("HPP_API") or cfg.get("executor_api") or "anthropic",
                       "model": os.environ.get("HPP_MODEL") or cfg.get("executor_model"),
@@ -657,17 +666,7 @@ def p_check(service, ep, item, passed, note=""):
     return {"item": str(item), "passed": bool(passed)}
 
 
-DONE_CONFIRM_STEPS = 100
-
-
 def p_done(service, ep, note=""):
-    left = ep.step_lim - ep.step
-    if left >= DONE_CONFIRM_STEPS and not getattr(ep, "done_refused", False):
-        ep.done_refused = True
-        raise RoboError("confirm", f"{left} steps ({left * STEP_S:.1f} s) are left. The episode ends by itself when "
-                        "the task is complete, so it is not complete yet. If another attempt fits in the steps left, "
-                        "find what is missing and fix it; if you are sure none does, call done() again to end the "
-                        "episode as it is.")
     with service.cond:
         ep.done = True
         service.cond.notify_all()

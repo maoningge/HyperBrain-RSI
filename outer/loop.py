@@ -689,14 +689,23 @@ class Round:
         return False
 
     def overlay_applied(self, runs, overlay_dir):
-        """True if every episode's prompt.md contains each content line of the overlay's task notes."""
-        notes = Path(overlay_dir) / "notes" / "tasks" / f"{self.task}.md"
-        lines = [l.strip() for l in notes.read_text().splitlines() if l.strip() and not l.startswith("#")]
+        """True if episodes ran with overlay_dir (meta.json overlay hash matches, and any task notes appear in prompt.md)."""
         task_dir = Path(runs) / self.task
-        prompts = [d / "prompt.md" for d in dg.episode_dirs(task_dir) if (d / "prompt.md").is_file()] if task_dir.is_dir() else []
-        if not prompts:
+        eps = dg.episode_dirs(task_dir) if task_dir.is_dir() else []
+        if not eps:
             return False
-        return all(all(l in p.read_text() for l in lines) for p in prompts)
+        expected = (read_json(Path(overlay_dir) / "OVERLAY.json") or {}).get("digest")
+        if expected:
+            metas = [read_json(d / "meta.json") or {} for d in eps]
+            if not all(m.get("overlay") == expected for m in metas):
+                return False
+        notes = Path(overlay_dir) / "notes" / "tasks" / f"{self.task}.md"
+        if notes.is_file():
+            lines = [l.strip() for l in notes.read_text().splitlines() if l.strip() and not l.startswith("#")]
+            prompts = [d / "prompt.md" for d in eps if (d / "prompt.md").is_file()]
+            if not prompts or not all(all(l in p.read_text() for l in lines) for p in prompts):
+                return False
+        return True
 
     def phase_decide(self, val_old=None, val_new=None):
         rd = self.rdir()

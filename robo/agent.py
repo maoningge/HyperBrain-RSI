@@ -52,7 +52,7 @@ TOOLS = [{
     },
 }]
 REMINDER = ("You replied without calling a tool. Act on the robot by calling run_python with Python code "
-            "that uses `robo`. The episode ends by itself when the task is complete; until then, keep working.")
+            "that uses `robo`.")
 
 _OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
