@@ -1,12 +1,14 @@
 # HyperBrain-RSI
 
+**Project Page (HyperBrain-RSI-Preview):** [English](https://maoningge.github.io/hyperbrain-rsi-preview/) · [中文](https://maoningge.github.io/hyperbrain-rsi-preview/index-zh.html) | **Leaderboard:** [RoboDojo LeaderBoard](https://robodojo-benchmark.com/LeaderBoard)
+
 HyperBrain-RSI is an LLM agent for RoboDojo simulation: for each episode a model (GPT-6.2 Astra at reasoning effort xhigh, over an OpenAI chat endpoint) writes Python that drives the two arms through `robo` primitives (SAM3 perception, IK and cuRobo motion planning, grippers), guided by the official `obs["extra_info"]["detailed_instruction"]`, `notes/handbook.md`, and the task tools in `tools/`. The adapter supports `RoboDojo` / `arx_x5` / `joint`.
 
 <p align="center">
   <img src="assets/architecture.svg" alt="HyperBrain-RSI Architecture" width="100%"/>
 </p>
 
-Shared conventions — argument meanings, checkpoint naming, split-machine deployment, `EVAL_ENV_TYPE` — are documented in the [XPolicyLab README](../../README.md). Official results: [RoboDojo LeaderBoard](https://robodojo-benchmark.com/LeaderBoard).
+Shared conventions — argument meanings, checkpoint naming, split-machine deployment, `EVAL_ENV_TYPE` — are documented in the [XPolicyLab README](../../README.md).
 
 ## Installation
 
